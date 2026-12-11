@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network topology basics · BAEC HQ computer network project</title>
+<meta name="description" content="Network topology basics: BAEC Head Quarter computer network topology project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("cnt.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("cnt.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="background">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">Network topology basics</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">02 · The network</p>
+      <h1>Network topology basics</h1>
+
+      <section class="plain">
+        <p class="plain-label">In plain words</p>
+        <p>A network has two pictures. The <strong>physical</strong> one is the cables: which socket goes to
+        which switch. The <strong>logical</strong> one is how data flows: which computers share a subnet and
+        which device is the way out. This page gives the vocabulary for both: the six classic shapes (bus,
+        ring, star, mesh, tree, hybrid), what each box in a network actually does, and the layered model
+        that real buildings are designed with.</p>
+        <p>Keep one idea in mind for the rest of the site: in a <strong>tree</strong>, everything below a
+        device depends on that device. That one sentence explains most of what follows.</p>
+      </section>
+
+
+      <div class="chapter">
+<h2 id="physical-and-logical-topology">Physical and logical topology</h2>
+<p>Every network can be drawn twice. The <strong>physical topology</strong> is the cables: which socket goes to which switch, which switch to which router. The <strong>logical topology</strong> is how data actually flows and who can talk to whom: which devices share a subnet, which device is the gateway, where traffic is filtered. Two buildings can have identical cabling and completely different logical topologies, depending only on configuration. This report draws both.</p>
+<h2 id="the-six-classic-topologies">The six classic topologies</h2>
+<figure class="fig">
+<img src="figures/fig-topologies.svg" alt="Figure 1. The six classic network topologies. The BAEC Head Quarter LAN is a tree (hierarchical, or extended star), highlighted. The improved design in <a href="redesign.html">Chapter 6</a> is a hybrid: a redundant core with stars below it." />
+<figcaption aria-hidden="true">Figure 1. The six classic network topologies. The BAEC Head Quarter LAN is a tree (hierarchical, or extended star), highlighted. The improved design in <a href="redesign.html">Chapter 6</a> is a hybrid: a redundant core with stars below it.</figcaption>
+</figure>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Topology</th>
+<th>How it is wired</th>
+<th>What a single failure does</th>
+<th>Where you meet it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bus</td>
+<td>Every device taps one shared cable</td>
+<td>A cable break splits the network</td>
+<td>Old coaxial Ethernet (10BASE2)</td>
+</tr>
+<tr>
+<td>Ring</td>
+<td>Each device connects to two neighbours</td>
+<td>One break turns it into a bus; two breaks split it</td>
+<td>Old Token Ring, metro fibre rings</td>
+</tr>
+<tr>
+<td>Star</td>
+<td>Every device has its own cable to one central switch</td>
+<td>The centre failing stops everything; a cable failing stops one device</td>
+<td>Every modern small office</td>
+</tr>
+<tr>
+<td>Mesh</td>
+<td>Every device connects to every other</td>
+<td>Very little; many paths remain</td>
+<td>Internet backbones, data-centre cores</td>
+</tr>
+<tr>
+<td>Tree</td>
+<td>Stars connected in layers below a root</td>
+<td>A node failing cuts off everything below it</td>
+<td>Multi-floor buildings, campuses</td>
+</tr>
+<tr>
+<td>Hybrid</td>
+<td>A mix, typically a meshed or redundant core with stars below</td>
+<td>Depends on the core; usually no single point of failure</td>
+<td>Well-designed enterprise networks</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>full mesh</strong> of <em>n</em> devices needs <em>n(n − 1)/2</em> links: 10 devices need 45 links, 92 computers would need 4,186. That is why real offices use stars and trees, and keep meshes for the few devices in the middle.</p>
+<h2 id="the-devices-and-what-each-one-does">The devices and what each one does</h2>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Device</th>
+<th>OSI layer</th>
+<th>Job in this network</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Media converter</td>
+<td>1 (Physical)</td>
+<td>Turns the provider’s fibre-optic signal into copper Ethernet the router can plug into</td>
+</tr>
+<tr>
+<td>Router</td>
+<td>3 (Network)</td>
+<td>Connects two different networks and chooses where packets go, using IP addresses</td>
+</tr>
+<tr>
+<td>Switch</td>
+<td>2 (Data link)</td>
+<td>Connects devices inside one network and delivers frames by MAC address, only to the right port</td>
+</tr>
+<tr>
+<td>Layer 3 switch</td>
+<td>2 and 3</td>
+<td>A switch that can also route between VLANs at full speed; used as a core switch</td>
+</tr>
+<tr>
+<td>Proxy server</td>
+<td>7 (Application)</td>
+<td>Fetches web pages on behalf of users, keeps copies (cache) and decides who may browse</td>
+</tr>
+<tr>
+<td>Access point</td>
+<td>1–2</td>
+<td>Connects wireless devices to the wired switch</td>
+</tr>
+<tr>
+<td>Workstation</td>
+<td>All</td>
+<td>The end device: a user’s computer with a network interface card (NIC)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A useful way to remember the difference between a switch and a router: a <strong>switch</strong> moves frames <em>inside</em> one network using MAC addresses; a <strong>router</strong> moves packets <em>between</em> networks using IP addresses.</p>
+<h2 id="the-hierarchical-design-model">The hierarchical design model</h2>
+<p>Cisco’s campus design guidance divides a building network into three layers. The <strong>access layer</strong> is the switches that users plug into. The <strong>distribution layer</strong> aggregates access switches and applies policy. The <strong>core layer</strong> moves traffic fast between distribution blocks and to the Internet edge. In a single building the distribution and core layers are usually merged into one pair of switches, called a <strong>collapsed core</strong> (two-tier design). This is exactly the right size for a seven-floor headquarters, and it is the model the improved design in <a href="redesign.html">Chapter 6</a> uses.</p>
+<h2 id="cabling">Cabling</h2>
+<p>The paper specifies <strong>Cat-6 unshielded twisted pair with RJ-45 connectors</strong> (p. 144). Cat-6 carries Gigabit Ethernet up to 100 metres per channel (90 m of fixed cable plus patch cords), and 10 Gb/s over shorter runs. Between floors, a vertical run plus horizontal runs can approach that limit, which is why risers between floors are often fibre. The provider’s link into the building is fibre, which is why the paper’s diagram shows a <strong>media converter</strong> in front of the router.</p>
+
+      </div>
+
+      <div class="src-strip">
+        <span class="lbl">Real data from</span>
+        <a class="chip-src thesis" href="http://paper.ijcsns.org/07_book/202404/20240416.pdf" target="_blank" rel="noopener">📄 Goni &amp; Shameem, IJCSNS 2024 (PDF)</a>
+        <a class="chip-src uni" href="https://baec.portal.gov.bd/" target="_blank" rel="noopener">🏛 Bangladesh Atomic Energy Commission</a>
+        <span class="break"></span>
+        <span class="lbl">Get the project</span>
+        <a class="chip-src pdf" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.pdf" target="_blank" rel="noopener">⬇ PDF</a>
+        <a class="chip-src docx" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.docx" target="_blank" rel="noopener">⬇ Word (.docx)</a>
+        <a class="chip-src gh" href="https://github.com/FahadJrdev/computer-network-topology" target="_blank" rel="noopener">GitHub repository</a>
+        <span class="disclaimer">The diagrams, analysis and improved design are this project's own work. This is a desk
+        study of a published 2024 paper; no BAEC system was contacted, and nothing here describes the network today.</span>
+      </div>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

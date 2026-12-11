@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAEC Head Quarter, as documented · BAEC HQ computer network project</title>
+<meta name="description" content="BAEC Head Quarter, as documented: BAEC Head Quarter computer network topology project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("cnt.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("cnt.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="organisation">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">BAEC Head Quarter, as documented</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">03 · The network</p>
+      <h1>BAEC Head Quarter, as documented</h1>
+
+      <section class="plain">
+        <p class="plain-label">In plain words</p>
+        <p>The Bangladesh Atomic Energy Commission is the country's largest scientific research
+        organisation. Its Head Quarter at Agargaon, Dhaka, has seven floors of offices. In 2024 two of its own
+        network engineers published how they rebuilt the building's network after the old one kept cutting
+        off the Internet.</p>
+        <p>Their diagram shows the whole chain: the provider BTCL, a media converter, a Cisco router, a proxy
+        server, a Cisco core switch, eighteen floor switches and more than 90 computers. That paper is the
+        only source for this page. Every fact carries its page number, and anything the paper does not say,
+        such as how many switches are on each floor, is marked <strong>ASSUMED</strong>.</p>
+      </section>
+
+
+      <div class="sources">
+        <div class="src-card thesis">
+          <span class="k">Where the real data comes from</span>
+          <span class="t">Design, Deployment and Implementation of Local Area Network (LAN) at BAEC Head Quarter</span>
+          <span class="d">By Osman Goni and Md. Abu Shameem, the BAEC network engineers who built it. IJCSNS
+          International Journal of Computer Science and Network Security, vol. 24, no. 4, pp. 141–146, April 2024.
+          DOI 10.22937/IJCSNS.2024.24.4.16.</span>
+          <a class="go" href="http://paper.ijcsns.org/07_book/202404/20240416.pdf" target="_blank" rel="noopener">Read the paper (PDF) →</a>
+        </div>
+        <div class="src-card uni">
+          <span class="k">The organisation</span>
+          <span class="t">Bangladesh Atomic Energy Commission</span>
+          <span class="d">Head Quarter: Paramanu Bhaban, E-12/A, Agargaon, Sher-e-Bangla Nagar, Dhaka-1207. The
+          authors work in the Computer System and Network Division of BAEC's Institute of Computer Science.</span>
+          <a class="go" href="https://baec.portal.gov.bd/" target="_blank" rel="noopener">Visit baec.portal.gov.bd →</a>
+        </div>
+      </div>
+
+      <div class="chapter">
+<h2 id="the-organisation">The organisation</h2>
+<p>The Bangladesh Atomic Energy Commission was established in 1973 as a multidisciplinary research and development organisation for the peaceful use of nuclear energy, and the paper describes it as “the largest organization for scientific and technological research in Bangladesh” (pp. 141–142). Its Head Quarter is a multi-storey building, Paramanu Bhaban, at Agargaon in Dhaka.</p>
+<p>According to the paper, the previous LAN “was not properly working; as a result, the internet service was interrupted.” It was redesigned and upgraded with a Dell T320 proxy server, a Cisco 2901 router “and other network media”, after which “internet service is smoothly running” (p. 143). The network studied here is that redesigned LAN.</p>
+<h2 id="documented-network-facts">Documented network facts</h2>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Item</th>
+<th>What the paper states</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size</td>
+<td>“interconnects more than 90 computers using various network media”</td>
+<td>143</td>
+</tr>
+<tr>
+<td>Internet provider</td>
+<td>BTCL; provider-side address 123.49.52.42</td>
+<td>Fig. 1, p. 143</td>
+</tr>
+<tr>
+<td>Provider hand-off</td>
+<td>Media converter between the provider and the router</td>
+<td>Fig. 1</td>
+</tr>
+<tr>
+<td>Router</td>
+<td>Cisco 2901; Gi0/0 123.49.52.41 (to the provider), Gi0/1 123.49.39.97 (to the server)</td>
+<td>144, Fig. 1</td>
+</tr>
+<tr>
+<td>Proxy server</td>
+<td>Dell T320; WAN 123.49.39.100, mask 255.255.255.248, gateway 123.49.39.97</td>
+<td>143, Fig. 1</td>
+</tr>
+<tr>
+<td>Proxy LAN side</td>
+<td>LAN port 192.168.10.1/24 (mask 255.255.255.0)</td>
+<td>Fig. 1</td>
+</tr>
+<tr>
+<td>Proxy software</td>
+<td>Squid on Linux: CentOS 6.5 in the text, Red Hat Enterprise Linux 6.2 in the figure</td>
+<td>144, Fig. 1</td>
+</tr>
+<tr>
+<td>Proxy purpose</td>
+<td>Reduce Internet bandwidth charges and limit web access to authorised users/PCs</td>
+<td>144</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>203.112.194.243; server host name www.baec.org.bd</td>
+<td>Fig. 1</td>
+</tr>
+<tr>
+<td>Core switch</td>
+<td>Cisco 2960, managed, “for their backbone”</td>
+<td>144, Fig. 1</td>
+</tr>
+<tr>
+<td>Floor switches</td>
+<td>“Floor LAN Switches, Switch 01 – Switch 18”</td>
+<td>Fig. 1</td>
+</tr>
+<tr>
+<td>Floors</td>
+<td>Ground, First, Second, Third, Fourth, Fifth and Sixth floors: “All Workstations”</td>
+<td>Fig. 1</td>
+</tr>
+<tr>
+<td>Cabling</td>
+<td>Cat-6 cable, RJ-45 8-position modular connectors</td>
+<td>144</td>
+</tr>
+<tr>
+<td>Wireless</td>
+<td>None yet; access points and Wi-Fi listed as future work</td>
+<td>145</td>
+</tr>
+<tr>
+<td>Management</td>
+<td>Router configured from a PC over the console port with a terminal emulator</td>
+<td>144</td>
+</tr>
+</tbody>
+</table></div>
+<p>One inconsistency is worth noticing: the text says the proxy runs <strong>CentOS 6.5</strong> (p. 144), while Figure 1 labels it <strong>Red Hat Enterprise Linux Server 6.2</strong>. CentOS is a rebuild of Red Hat Enterprise Linux, so both are plausible, but they cannot both describe the same installation. Reading a source critically, and saying so, is part of the job.</p>
+<h2 id="reconstructed-topology">Reconstructed topology</h2>
+<figure class="fig">
+<img src="figures/fig-documented.svg" alt="Figure 2. The BAEC Head Quarter LAN as documented (redrawn). Devices, addresses and counts come from Goni and Shameem (2024), Figure 1 and pp. 143–144. How the 18 floor switches and the computers are spread over the seven floors is not given in the paper and is drawn as a plausible split (ASSUMED). Red tags mark devices whose failure disconnects every computer." />
+<figcaption aria-hidden="true">Figure 2. The BAEC Head Quarter LAN as documented (redrawn). Devices, addresses and counts come from Goni and Shameem (2024), Figure 1 and pp. 143–144. How the 18 floor switches and the computers are spread over the seven floors is not given in the paper and is drawn as a plausible split (ASSUMED). Red tags mark devices whose failure disconnects every computer.</figcaption>
+</figure>
+<p><strong>Assumptions made to draw it</strong> (ASSUMED):</p>
+<ul>
+<li><strong>Switches per floor.</strong> The paper gives 18 floor switches and 7 floors but not the split. The lower four floors are given 3 switches each and the upper three floors 2 each (3 × 4 + 2 × 3 = 18).</li>
+<li><strong>Computers.</strong> The paper says “more than 90”. The model uses <strong>92</strong>: 14 on each of the lower four floors and 12 on each of the upper three, shared as evenly as possible between the switches on a floor (4 to 6 computers per switch).</li>
+<li><strong>Uplinks.</strong> Figure 1 draws the floor switches as one block under the core switch. The model assumes each floor switch has its own cable to the core. <a href="evaluation.html">Chapter 8</a> also tests the other common layout, where the switches on a floor are chained one after another.</li>
+<li><strong>Gateway.</strong> The proxy’s LAN port (192.168.10.1) is the only Layer 3 address shown on the LAN, so the model assumes it is the workstations’ default gateway, and that the proxy also forwards (routes and translates) any non-web traffic.</li>
+</ul>
+<h2 id="the-network-in-numbers">The network in numbers</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Count</th>
+<th>Model (from the paper)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internet connection</td>
+<td>1</td>
+<td>BTCL, fibre</td>
+</tr>
+<tr>
+<td>Media converter</td>
+<td>1</td>
+<td>not stated</td>
+</tr>
+<tr>
+<td>Router</td>
+<td>1</td>
+<td>Cisco 2901</td>
+</tr>
+<tr>
+<td>Proxy server</td>
+<td>1</td>
+<td>Dell T320, Squid on Linux</td>
+</tr>
+<tr>
+<td>Core switch</td>
+<td>1</td>
+<td>Cisco 2960 (managed)</td>
+</tr>
+<tr>
+<td>Floor switches</td>
+<td>18</td>
+<td>not stated</td>
+</tr>
+<tr>
+<td>Computers</td>
+<td>90+ (92 in the model)</td>
+<td>not stated</td>
+</tr>
+<tr>
+<td>Floors</td>
+<td>7</td>
+<td>Ground to Sixth</td>
+</tr>
+<tr>
+<td>Subnets</td>
+<td>1 LAN (/24) + 1 WAN (/29)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig">
+<img src="figures/fig-devices.svg" alt="Figure 3. The device mix of the documented LAN: 114 devices in the building, of which 92 are computers and 22 are network devices." />
+<figcaption aria-hidden="true">Figure 3. The device mix of the documented LAN: 114 devices in the building, of which 92 are computers and 22 are network devices.</figcaption>
+</figure>
+<figure class="fig">
+<img src="figures/fig-floors.svg" alt="Figure 4. Computers and switches per floor. The totals (18 switches, 90+ computers, 7 floors) are from the paper; the split per floor is ASSUMED." />
+<figcaption aria-hidden="true">Figure 4. Computers and switches per floor. The totals (18 switches, 90+ computers, 7 floors) are from the paper; the split per floor is ASSUMED.</figcaption>
+</figure>
+<p>The ratio is worth a comment. Eighteen switches for about 92 computers is roughly <strong>five computers per switch</strong>. Office switches usually have 8, 24 or 48 ports, so either many floor switches are small (8-port) switches serving individual rooms, or most ports are empty. The paper does not say which. It matters, because small desktop switches are usually unmanaged, and an unmanaged switch cannot be monitored, cannot carry VLANs and cannot stop a loop that someone creates with a stray patch cable.</p>
+
+      </div>
+
+      <div class="src-strip">
+        <span class="lbl">Real data from</span>
+        <a class="chip-src thesis" href="http://paper.ijcsns.org/07_book/202404/20240416.pdf" target="_blank" rel="noopener">📄 Goni &amp; Shameem, IJCSNS 2024 (PDF)</a>
+        <a class="chip-src uni" href="https://baec.portal.gov.bd/" target="_blank" rel="noopener">🏛 Bangladesh Atomic Energy Commission</a>
+        <span class="break"></span>
+        <span class="lbl">Get the project</span>
+        <a class="chip-src pdf" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.pdf" target="_blank" rel="noopener">⬇ PDF</a>
+        <a class="chip-src docx" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.docx" target="_blank" rel="noopener">⬇ Word (.docx)</a>
+        <a class="chip-src gh" href="https://github.com/FahadJrdev/computer-network-topology" target="_blank" rel="noopener">GitHub repository</a>
+        <span class="disclaimer">The diagrams, analysis and improved design are this project's own work. This is a desk
+        study of a published 2024 paper; no BAEC system was contacted, and nothing here describes the network today.</span>
+      </div>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

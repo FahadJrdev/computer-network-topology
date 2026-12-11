@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topology analysis · BAEC HQ computer network project</title>
+<meta name="description" content="Topology analysis: BAEC Head Quarter computer network topology project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("cnt.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("cnt.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="analysis">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">Topology analysis</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">04 · Analysis</p>
+      <h1>Topology analysis</h1>
+
+      <section class="plain">
+        <p class="plain-label">In plain words</p>
+        <p>The BAEC network is a <strong>tree</strong>: the core switch is the centre of a star of floor
+        switches, each floor switch is the centre of a smaller star of computers, and one chain of devices
+        leads from the core up to the Internet. Logically it is one flat network, where every computer
+        shares one subnet.</p>
+        <p>This page follows a packet from a desk to the Internet in a flow chart, prints the network as a
+        tree from a short program, and lists what is good and what is risky about the design. The biggest
+        risk: five devices in a row, each the only way out.</p>
+      </section>
+
+
+      <div class="chapter">
+<h2 id="which-topology-is-it">Which topology is it?</h2>
+<p>Physically, the BAEC LAN is a <strong>tree</strong>, also called a hierarchical or extended star. The core switch is the centre of a star whose arms are the eighteen floor switches, and each floor switch is the centre of a smaller star of computers. Above the core, the router, proxy, media converter and provider form a single chain to the root, the Internet.</p>
+<figure class="fig">
+<img src="figures/fig-tree.svg" alt="Figure 5. The documented network as a tree, from the Internet (depth 0) to the computers (depth 7). The switch-to-floor split and computer counts are ASSUMED." />
+<figcaption aria-hidden="true">Figure 5. The documented network as a tree, from the Internet (depth 0) to the computers (depth 7). The switch-to-floor split and computer counts are ASSUMED.</figcaption>
+</figure>
+<p>Logically, it is <strong>one flat network</strong>: a single subnet, 192.168.10.0/24, and a single broadcast domain shared by every computer on every floor. A broadcast sent by one computer on the sixth floor (an ARP request, for example) is delivered to every computer in the building.</p>
+<h2 id="the-topology-as-a-program">The topology as a program</h2>
+<p>A tree is a data structure as well as a network shape, so the network can be written as code. The project’s analysis program (<code>analysis/topology.py</code>) builds the network as a graph, with devices as nodes and cables as edges, and then prints it as a tree by walking outwards from the Internet:</p>
+<pre class="text"><code>Internet
+└── BTCL
+    └── Media converter
+        └── Router 2901
+            └── Proxy T320
+                └── Core 2960
+                    ├── SW01
+                    │   └── 5 computers
+                    ├── SW02
+                    │   └── 5 computers
+                    ├── SW03
+                    │   └── 4 computers
+                    ├── ...
+                    └── SW18
+                        └── 6 computers</code></pre>
+<p>The same graph is used in <a href="evaluation.html">Chapter 8</a> to break devices one at a time and count who is cut off. The core of the walk is a recursive depth-first traversal:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> walk(node, prefix):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    kids <span class="op">=</span> [n <span class="cf">for</span> n <span class="kw">in</span> g.neighbors(node) <span class="cf">if</span> n <span class="kw">not</span> <span class="kw">in</span> seen]</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    seen.update(kids)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, n <span class="kw">in</span> <span class="bu">enumerate</span>(kids):</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        last <span class="op">=</span> i <span class="op">==</span> <span class="bu">len</span>(kids) <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(prefix <span class="op">+</span> (<span class="st">&quot;└── &quot;</span> <span class="cf">if</span> last <span class="cf">else</span> <span class="st">&quot;├── &quot;</span>) <span class="op">+</span> label(n))</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        walk(n, prefix <span class="op">+</span> (<span class="st">&quot;    &quot;</span> <span class="cf">if</span> last <span class="cf">else</span> <span class="st">&quot;│   &quot;</span>))</span></code></pre></div>
+<h2 id="how-a-packet-travels">How a packet travels</h2>
+<p>Two journeys show how the devices work together.</p>
+<p><strong>From one desk to another.</strong> A computer on the third floor sends a file to a computer on the first floor. Both are in 192.168.10.0/24, so no router is involved. The sender uses ARP to learn the receiver’s MAC address, then sends an Ethernet frame. Its floor switch forwards the frame up to the core switch, the core switch forwards it down to the first-floor switch, and that switch delivers it to the receiver’s port. Three switches, no router: this is pure Layer 2 switching.</p>
+<p><strong>From a desk to the Internet.</strong> Figure 6 follows a web request.</p>
+<figure class="fig">
+<img src="figures/fig-flow.svg" alt="Figure 6. Flow chart of a web request in the documented network. Device addresses are from the paper’s Figure 1; the workstation’s address is an example." />
+<figcaption aria-hidden="true">Figure 6. Flow chart of a web request in the documented network. Device addresses are from the paper’s Figure 1; the workstation’s address is an example.</figcaption>
+</figure>
+<p>The request crosses six devices on the way out: floor switch, core switch, proxy server, router, media converter and the provider’s equipment. That path is the only one. In graph terms, there is exactly <strong>one path</strong> from every floor switch to the Internet.</p>
+<h2 id="strengths-of-the-documented-design">Strengths of the documented design</h2>
+<ul>
+<li><strong>Simple and understandable.</strong> One subnet, one gateway, one path. A small IT team can run it and troubleshoot it with <code>ping</code> and <code>tracert</code>.</li>
+<li><strong>Star wiring at the edge.</strong> A failed cable or computer affects only that computer.</li>
+<li><strong>A managed core switch.</strong> The Cisco 2960 can be monitored and configured, and it supports VLANs and spanning tree, so the core is ready for growth.</li>
+<li><strong>Bandwidth control.</strong> The Squid proxy caches pages and limits browsing to authorised users and PCs, the two goals the paper gives for it (p. 144), and it cuts Internet charges.</li>
+<li><strong>Modern cable.</strong> Cat-6 supports Gigabit Ethernet to every desk.</li>
+</ul>
+<h2 id="weaknesses-of-the-documented-design">Weaknesses of the documented design</h2>
+<p><strong>N1. Five single points of failure.</strong> The provider link, the media converter, the router, the proxy server and the core switch are each the only way through. If any one of them fails, all 90+ computers lose the Internet, and if the core switch fails, computers on different floors cannot even reach each other. The paper’s own history shows this matters: the old LAN was replaced because Internet service kept being interrupted (p. 143).</p>
+<p><strong>N2. The proxy server is in the forwarding path.</strong> The Dell T320 is not just a cache; it sits between the router and the whole LAN, with the LAN’s gateway address. A server is more likely to stop than a router or switch: disks fail, updates need reboots, and a cache can fill up. Every one of those events takes the building offline.</p>
+<p><strong>N3. One flat network across seven floors.</strong> All computers share one broadcast domain. That is workable at 92 hosts, but it means every broadcast reaches every floor, a fault on one floor (a loop, a misbehaving NIC) can affect all floors, and nothing separates, for example, administration from laboratories, or a future guest Wi-Fi from staff computers.</p>
+<p><strong>N4. No wireless.</strong> Staff laptops and phones have no network, which the paper itself lists as future work (p. 145).</p>
+<p><strong>N5. Ageing software and hardware.</strong> CentOS 6 reached end of life on 30 November 2020, so the proxy no longer receives security updates. Cisco announced the end of sale of the 2900-series routers in 2016 and stopped security fixes for them in December 2020 (Cisco EOL11158). The Cisco 2901 has two built-in Gigabit ports, and both are already used (Gi0/0 to the provider, Gi0/1 to the proxy), so a second provider would need an extra interface module.</p>
+<p><strong>N6. Unknown floor switches and undocumented wiring.</strong> The models of the 18 floor switches are not given. If some are unmanaged, they cannot be monitored and cannot carry VLANs, and a loop through one of them can stop the whole flat network.</p>
+<p><strong>N7. No monitoring described.</strong> The paper’s conclusion says monitoring is “mandatory” for a public-service network (p. 145), but no monitoring system appears in the design.</p>
+
+      </div>
+
+      <div class="src-strip">
+        <span class="lbl">Real data from</span>
+        <a class="chip-src thesis" href="http://paper.ijcsns.org/07_book/202404/20240416.pdf" target="_blank" rel="noopener">📄 Goni &amp; Shameem, IJCSNS 2024 (PDF)</a>
+        <a class="chip-src uni" href="https://baec.portal.gov.bd/" target="_blank" rel="noopener">🏛 Bangladesh Atomic Energy Commission</a>
+        <span class="break"></span>
+        <span class="lbl">Get the project</span>
+        <a class="chip-src pdf" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.pdf" target="_blank" rel="noopener">⬇ PDF</a>
+        <a class="chip-src docx" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.docx" target="_blank" rel="noopener">⬇ Word (.docx)</a>
+        <a class="chip-src gh" href="https://github.com/FahadJrdev/computer-network-topology" target="_blank" rel="noopener">GitHub repository</a>
+        <span class="disclaimer">The diagrams, analysis and improved design are this project's own work. This is a desk
+        study of a published 2024 paper; no BAEC system was contacted, and nothing here describes the network today.</span>
+      </div>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

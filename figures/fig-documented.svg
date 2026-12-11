@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="780" viewBox="0 0 1100 780" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <style>
+    .box{fill:#fff;stroke:#334155;stroke-width:1.4}
+    .net{fill:#eef2ff;stroke:#3730a3;stroke-width:1.4}
+    .rt{fill:#fff7ed;stroke:#c2410c;stroke-width:1.5}
+    .srv{fill:#fdf4ff;stroke:#a21caf;stroke-width:1.4}
+    .core{fill:#f0fdfa;stroke:#0f766e;stroke-width:1.6}
+    .sw{fill:#ecfeff;stroke:#0e7490;stroke-width:1.3}
+    .ap{fill:#f0fdf4;stroke:#15803d;stroke-width:1.3}
+    .pc{fill:#f8fafc;stroke:#64748b;stroke-width:1.1}
+    .bld{fill:#f8fafc;stroke:#94a3b8;stroke-width:1.2;stroke-dasharray:5 4}
+    .card{fill:#ffffff;stroke:#cbd5e1;stroke-width:1.2}
+    .link{stroke:#475569;stroke-width:1.7;fill:none}
+    .thin{stroke:#64748b;stroke-width:1.1;fill:none}
+    .fibre{stroke:#ea580c;stroke-width:2.2;fill:none}
+    .dash{stroke:#475569;stroke-width:1.5;fill:none;stroke-dasharray:6 5}
+    .t{font-size:13px;fill:#0f172a;text-anchor:middle}
+    .tb{font-size:13px;fill:#0f172a;text-anchor:middle;font-weight:600}
+    .s{font-size:11px;fill:#475569;text-anchor:middle}
+    .sl{font-size:11px;fill:#475569}
+    .tl{font-size:12.5px;fill:#0f172a}
+    .h{font-size:12px;fill:#334155;font-weight:700;letter-spacing:.05em}
+    .ip{font-size:11px;fill:#3730a3;font-family:Consolas,monospace}
+    .ipm{font-size:11px;fill:#3730a3;font-family:Consolas,monospace;text-anchor:middle}
+    .spof{fill:#fef2f2;stroke:#b91c1c;stroke-width:1.1}
+    .spt{font-size:10.5px;fill:#991b1b;font-weight:700;text-anchor:middle}
+    .ok{fill:#f0fdf4;stroke:#15803d;stroke-width:1.1}
+    .okt{font-size:10.5px;fill:#166534;font-weight:700;text-anchor:middle}
+    .dec{fill:#fff7ed;stroke:#c2410c;stroke-width:1.5}
+    .proc{fill:#eef2ff;stroke:#3730a3;stroke-width:1.4}
+    .term{fill:#f0fdfa;stroke:#0f766e;stroke-width:1.6}
+    .arrow{stroke:#334155;stroke-width:1.6;fill:none;marker-end:url(#ah)}
+    .yes{font-size:11.5px;fill:#166534;font-weight:700}
+    .no{font-size:11.5px;fill:#b91c1c;font-weight:700}
+    .node{fill:#e0e7ff;stroke:#3730a3;stroke-width:1.4}
+    .hub{fill:#ccfbf1;stroke:#0f766e;stroke-width:1.6}
+    .ptitle{font-size:15px;fill:#1e1b4b;font-weight:700;text-anchor:middle}
+    .here{fill:#fff7ed;stroke:#c2410c;stroke-width:2.2}
+  </style>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+  <rect width="1100" height="780" fill="#ffffff"/>
+  <ellipse class="net" cx="155.0" cy="58" rx="108" ry="34"/>
+  <text class="tb" x="155.0" y="56">Internet</text>
+  <text class="s" x="155.0" y="72">ISP: BTCL</text>
+  <text class="ip" x="165.0" y="110">BTCL side 123.49.52.42</text>
+  <path class="fibre" d="M155.0 92 L155.0 122"/>
+  <rect class="box" x="40" y="122" width="230" height="44" rx="8"/>
+  <text class="tb" x="155.0" y="141.0">Media converter</text>
+  <text class="s" x="155.0" y="156.0">fibre ↔ copper Ethernet</text>
+  <text class="ip" x="165.0" y="186">Gi0/0 123.49.52.41</text>
+  <path class="link" d="M155.0 166 L155.0 196"/>
+  <rect class="rt" x="40" y="196" width="230" height="48" rx="8"/>
+  <text class="tb" x="155.0" y="217.0">Router · Cisco 2901</text>
+  <text class="ipm" x="155.0" y="232.0">Gi0/1 123.49.39.97</text>
+  <text class="ip" x="165.0" y="264">WAN 123.49.39.100 /29</text>
+  <path class="link" d="M155.0 244 L155.0 274"/>
+  <rect class="srv" x="40" y="274" width="230" height="66" rx="8"/>
+  <text class="tb" x="155.0" y="297.0">Proxy server · Dell T320</text>
+  <text class="s" x="155.0" y="312.0">Linux + Squid, two network cards</text>
+  <text class="ipm" x="155.0" y="327.0">LAN 192.168.10.1 /24</text>
+  <path class="link" d="M155.0 340 L155.0 376"/>
+  <rect class="core" x="40" y="376" width="230" height="48" rx="8"/>
+  <text class="tb" x="155.0" y="397.0">Core switch · Cisco 2960</text>
+  <text class="s" x="155.0" y="412.0">managed, LAN backbone</text>
+  <rect class="spof" x="278" y="134" width="175" height="20" rx="10"/>
+  <text class="spt" x="365.5" y="148">single point of failure</text>
+  <rect class="spof" x="278" y="210" width="175" height="20" rx="10"/>
+  <text class="spt" x="365.5" y="224">single point of failure</text>
+  <rect class="spof" x="278" y="296" width="175" height="20" rx="10"/>
+  <text class="spt" x="365.5" y="310">single point of failure</text>
+  <rect class="spof" x="278" y="390" width="175" height="20" rx="10"/>
+  <text class="spt" x="365.5" y="404">single point of failure</text>
+  <rect class="bld" x="480" y="440" width="600" height="326" rx="10"/>
+  <text class="h" x="496" y="754">BAEC HEAD QUARTER · 7 FLOORS · 18 FLOOR SWITCHES</text>
+  <path class="link" d="M270 416 L552 416"/>
+  <path class="link" d="M552 416 L552 712.0"/>
+  <text class="sl" x="494" y="476.0">6th</text>
+  <path class="thin" d="M552 472.0 L670 472.0"/>
+  <rect class="sw" x="582" y="459.0" width="66" height="26" rx="5"/>
+  <text class="t" x="615" y="476.0" font-size="12">SW17</text>
+  <rect class="sw" x="666" y="459.0" width="66" height="26" rx="5"/>
+  <text class="t" x="699" y="476.0" font-size="12">SW18</text>
+  <text class="tl" x="880" y="476.0">→ 12 computers</text>
+  <text class="sl" x="494" y="516.0">5th</text>
+  <path class="thin" d="M552 512.0 L670 512.0"/>
+  <rect class="sw" x="582" y="499.0" width="66" height="26" rx="5"/>
+  <text class="t" x="615" y="516.0" font-size="12">SW15</text>
+  <rect class="sw" x="666" y="499.0" width="66" height="26" rx="5"/>
+  <text class="t" x="699" y="516.0" font-size="12">SW16</text>
+  <text class="tl" x="880" y="516.0">→ 12 computers</text>
+  <text class="sl" x="494" y="556.0">4th</text>
+  <path class="thin" d="M552 552.0 L670 552.0"/>
+  <rect class="sw" x="582" y="539.0" width="66" height="26" rx="5"/>
+  <text class="t" x="615" y="556.0" font-size="12">SW13</text>
+  <rect class="sw" x="666" y="539.0" width="66" height="26" rx="5"/>
+  <text class="t" x="699" y="556.0" font-size="12">SW14</text>
+  <text class="tl" x="880" y="556.0">→ 12 computers</text>
+  <text class="sl" x="494" y="596.0">3rd</text>
+  <path class="thin" d="M552 592.0 L754 592.0"/>
+  <rect class="sw" x="582" y="579.0" width="66" height="26" rx="5"/>
+  <text class="t" x="615" y="596.0" font-size="12">SW10</text>
+  <rect class="sw" x="666" y="579.0" width="66" height="26" rx="5"/>
+  <text class="t" x="699" y="596.0" font-size="12">SW11</text>
+  <rect class="sw" x="750" y="579.0" width="66" height="26" rx="5"/>
+  <text class="t" x="783" y="596.0" font-size="12">SW12</text>
+  <text class="tl" x="880" y="596.0">→ 14 computers</text>
+  <text class="sl" x="494" y="636.0">2nd</text>
+  <path class="thin" d="M552 632.0 L754 632.0"/>
+  <rect class="sw" x="582" y="619.0" width="66" height="26" rx="5"/>
+  <text class="t" x="615" y="636.0" font-size="12">SW07</text>
+  <rect class="sw" x="666" y="619.0" width="66" height="26" rx="5"/>
+  <text class="t" x="699" y="636.0" font-size="12">SW08</text>
+  <rect class="sw" x="750" y="619.0" width="66" height="26" rx="5"/>
+  <text class="t" x="783" y="636.0" font-size="12">SW09</text>
+  <text class="tl" x="880" y="636.0">→ 14 computers</text>
+  <text class="sl" x="494" y="676.0">1st</text>
+  <path class="thin" d="M552 672.0 L754 672.0"/>
+  <rect class="sw" x="582" y="659.0" width="66" height="26" rx="5"/>
+  <text class="t" x="615" y="676.0" font-size="12">SW04</text>
+  <rect class="sw" x="666" y="659.0" width="66" height="26" rx="5"/>
+  <text class="t" x="699" y="676.0" font-size="12">SW05</text>
+  <rect class="sw" x="750" y="659.0" width="66" height="26" rx="5"/>
+  <text class="t" x="783" y="676.0" font-size="12">SW06</text>
+  <text class="tl" x="880" y="676.0">→ 14 computers</text>
+  <text class="sl" x="494" y="716.0">Ground</text>
+  <path class="thin" d="M552 712.0 L754 712.0"/>
+  <rect class="sw" x="582" y="699.0" width="66" height="26" rx="5"/>
+  <text class="t" x="615" y="716.0" font-size="12">SW01</text>
+  <rect class="sw" x="666" y="699.0" width="66" height="26" rx="5"/>
+  <text class="t" x="699" y="716.0" font-size="12">SW02</text>
+  <rect class="sw" x="750" y="699.0" width="66" height="26" rx="5"/>
+  <text class="t" x="783" y="716.0" font-size="12">SW03</text>
+  <text class="tl" x="880" y="716.0">→ 14 computers</text>
+  <rect class="card" x="40" y="470" width="400" height="180" rx="10"/>
+  <text class="h" x="58" y="498">THE LAN IN NUMBERS</text>
+  <text class="tl" x="58" y="520">92 computers (paper: “more than 90”)</text>
+  <text class="tl" x="58" y="542">18 floor switches on 7 floors</text>
+  <text class="tl" x="58" y="564">1 core switch, 1 router, 1 proxy server</text>
+  <text class="tl" x="58" y="586">One flat subnet: 192.168.10.0/24</text>
+  <text class="tl" x="58" y="608">Cat-6 UTP cable, RJ-45 connectors</text>
+  <text class="sl" x="58" y="630">Split per floor: ASSUMED. Totals: the paper.</text>
+  <rect class="card" x="480" y="24" width="600" height="388" rx="10"/>
+  <text class="h" x="500" y="50">FROM THE PAPER (Goni &amp; Shameem, IJCSNS 2024)</text>
+  <text class="sl" x="500" y="80" font-weight="700">ISP</text>
+  <text class="tl" x="610" y="80" font-size="12">BTCL, handed over on fibre via a media converter</text>
+  <text class="sl" x="1062" y="80" text-anchor="end">Fig. 1</text>
+  <text class="sl" x="500" y="106" font-weight="700">Router</text>
+  <text class="tl" x="610" y="106" font-size="12">Cisco 2901</text>
+  <text class="sl" x="1062" y="106" text-anchor="end">p. 144</text>
+  <text class="sl" x="500" y="132" font-weight="700">Proxy server</text>
+  <text class="tl" x="610" y="132" font-size="12">Dell T320, Squid (CentOS 6.5 in text, RHEL 6.2 in figure)</text>
+  <text class="sl" x="1062" y="132" text-anchor="end">pp. 143–144</text>
+  <text class="sl" x="500" y="158" font-weight="700">Core switch</text>
+  <text class="tl" x="610" y="158" font-size="12">Cisco 2960, managed, the LAN backbone</text>
+  <text class="sl" x="1062" y="158" text-anchor="end">p. 144</text>
+  <text class="sl" x="500" y="184" font-weight="700">Floor switches</text>
+  <text class="tl" x="610" y="184" font-size="12">Switch 01 – Switch 18</text>
+  <text class="sl" x="1062" y="184" text-anchor="end">Fig. 1</text>
+  <text class="sl" x="500" y="210" font-weight="700">Floors</text>
+  <text class="tl" x="610" y="210" font-size="12">Ground, 1st … 6th: “All Workstations”</text>
+  <text class="sl" x="1062" y="210" text-anchor="end">Fig. 1</text>
+  <text class="sl" x="500" y="236" font-weight="700">Computers</text>
+  <text class="tl" x="610" y="236" font-size="12">“more than 90”</text>
+  <text class="sl" x="1062" y="236" text-anchor="end">p. 143</text>
+  <text class="sl" x="500" y="262" font-weight="700">Cabling</text>
+  <text class="tl" x="610" y="262" font-size="12">Cat-6 UTP, RJ-45</text>
+  <text class="sl" x="1062" y="262" text-anchor="end">p. 144</text>
+  <text class="sl" x="500" y="288" font-weight="700">WAN subnet</text>
+  <text class="tl" x="610" y="288" font-size="12">123.49.39.96/29 (mask 255.255.255.248)</text>
+  <text class="sl" x="1062" y="288" text-anchor="end">Fig. 1</text>
+  <text class="sl" x="500" y="314" font-weight="700">LAN subnet</text>
+  <text class="tl" x="610" y="314" font-size="12">192.168.10.0/24, proxy at .1</text>
+  <text class="sl" x="1062" y="314" text-anchor="end">Fig. 1</text>
+  <text class="sl" x="500" y="340" font-weight="700">DNS</text>
+  <text class="tl" x="610" y="340" font-size="12">203.112.194.243</text>
+  <text class="sl" x="1062" y="340" text-anchor="end">Fig. 1</text>
+  <text class="sl" x="500" y="366" font-weight="700">Why rebuilt</text>
+  <text class="tl" x="610" y="366" font-size="12">old LAN kept interrupting the Internet</text>
+  <text class="sl" x="1062" y="366" text-anchor="end">p. 143</text>
+  <path class="fibre" d="M500 398 L530 398"/>
+  <text class="sl" x="536" y="402">fibre</text>
+  <path class="link" d="M580 398 L610 398"/>
+  <text class="sl" x="616" y="402">copper (Cat-6)</text>
+  <rect class="spof" x="720" y="388" width="175" height="20" rx="10"/>
+  <text class="spt" x="807.5" y="402">single point of failure</text>
+
+</svg>

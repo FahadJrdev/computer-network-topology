@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Failure evaluation · BAEC HQ computer network project</title>
+<meta name="description" content="Failure evaluation: BAEC Head Quarter computer network topology project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("cnt.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("cnt.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="evaluation">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">Failure evaluation</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">09 · Results</p>
+      <h1>Failure evaluation</h1>
+
+      <section class="plain">
+        <p class="plain-label">In plain words</p>
+        <p>To compare the two designs fairly, both are turned into a graph: boxes are devices and lines are
+        cables. A short Python program breaks one device at a time and counts how many of the 92 computers
+        can still reach the Internet.</p>
+        <p>In the network as documented, five different devices can each disconnect every computer, and on
+        average 73.9 % stay online after one failure. In
+        the improved design no device does that, and the average is
+        96.2 %. Try it yourself in the simulator below.</p>
+      </section>
+
+
+      <div class="sim" data-failsim>
+        <p class="calc-title">Failure simulator</p>
+        <p class="sim-help">Pick a design, then click a device to break it. The bar shows how many of the
+        92 computers can still reach the Internet. These are the program's real results.</p>
+        <div class="sim-tabs" data-sim-tabs></div>
+        <div class="sim-devs" data-sim-devs></div>
+        <div class="sim-meter"><div class="sim-fill" data-sim-fill></div></div>
+        <p class="sim-read" data-sim-read>Click a device.</p>
+      </div>
+<script>window.FAILSIM = {"documented": {"label": "As documented", "total": 92, "failures": {"BTCL": 92, "Core 2960": 92, "Media converter": 92, "Proxy T320": 92, "Router 2901": 92, "SW01": 5, "SW02": 5, "SW03": 4, "SW04": 5, "SW05": 5, "SW06": 4, "SW07": 5, "SW08": 5, "SW09": 4, "SW10": 5, "SW11": 5, "SW12": 4, "SW13": 6, "SW14": 6, "SW15": 6, "SW16": 6, "SW17": 6, "SW18": 6}}, "documented_chain": {"label": "Documented, chained floors", "total": 92, "failures": {"BTCL": 92, "Core 2960": 92, "Media converter": 92, "Proxy T320": 92, "Router 2901": 92, "SW01": 14, "SW02": 9, "SW03": 4, "SW04": 14, "SW05": 9, "SW06": 4, "SW07": 14, "SW08": 9, "SW09": 4, "SW10": 14, "SW11": 9, "SW12": 4, "SW13": 12, "SW14": 6, "SW15": 12, "SW16": 6, "SW17": 12, "SW18": 6}}, "improved": {"label": "Improved design", "total": 92, "failures": {"BTCL": 0, "Core-1": 0, "Core-2": 0, "ISP-2": 0, "Media converter": 0, "Proxy T320": 0, "Router 2901": 0, "Router-2": 0, "SW01": 5, "SW02": 5, "SW03": 4, "SW04": 5, "SW05": 5, "SW06": 4, "SW07": 5, "SW08": 5, "SW09": 4, "SW10": 5, "SW11": 5, "SW12": 4, "SW13": 6, "SW14": 6, "SW15": 6, "SW16": 6, "SW17": 6, "SW18": 6}}};</script>
+
+      <div class="chapter">
+<h2 id="method-single-device-failure-analysis">Method: single-device failure analysis</h2>
+<p>To compare the documented network and the improved design fairly, both are modelled as graphs in Python with the NetworkX library. Devices are nodes and cables are edges; each floor switch has its group of computers attached (<a href="organisation.html">Chapter 3</a>). The program removes one device at a time, then counts how many of the 92 computers can still reach the Internet. It also reports the <strong>articulation points</strong>, the graph-theory name for nodes whose removal splits a graph, and the number of independent paths from a floor switch to the Internet.</p>
+<p>Three versions are tested:</p>
+<ul>
+<li><strong>As documented</strong>: every floor switch has its own uplink to the core (the main assumption).</li>
+<li><strong>As documented, chained</strong>: the switches on each floor are connected one after another, and only the first is cabled to the core. This tests how much the uplink assumption matters.</li>
+<li><strong>Improved design</strong>: as in <a href="redesign.html">Chapter 6</a>, with the proxy off the path.</li>
+</ul>
+<h2 id="results">Results</h2>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Measure</th>
+<th>As documented</th>
+<th>Documented, chained</th>
+<th>Improved design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network devices modelled (incl. the provider)</td>
+<td>23</td>
+<td>23</td>
+<td>26</td>
+</tr>
+<tr>
+<td>Links between network devices</td>
+<td>23</td>
+<td>23</td>
+<td>49</td>
+</tr>
+<tr>
+<td>Devices whose failure disconnects all 92 computers</td>
+<td>5</td>
+<td>5</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>Largest loss from one failure</td>
+<td>92 computers</td>
+<td>92 computers</td>
+<td>6 computers</td>
+</tr>
+<tr>
+<td>Average share still online after one failure</td>
+<td>73.9 %</td>
+<td>70.6 %</td>
+<td><strong>96.2 %</strong></td>
+</tr>
+<tr>
+<td>Independent paths from a floor switch to the Internet</td>
+<td>1</td>
+<td>1</td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td>Devices a packet crosses to reach a provider</td>
+<td>6</td>
+<td>6 to 8</td>
+<td>4 to 5</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig">
+<img src="figures/fig-failure.svg" alt="Figure 9. Computers cut off when one device fails. In the documented network (orange) each of the five devices on the central chain disconnects all 92 computers; in the improved design (teal) the worst single failure is one floor switch." />
+<figcaption aria-hidden="true">Figure 9. Computers cut off when one device fails. In the documented network (orange) each of the five devices on the central chain disconnects all 92 computers; in the improved design (teal) the worst single failure is one floor switch.</figcaption>
+</figure>
+<h2 id="interpretation">Interpretation</h2>
+<ul>
+<li><strong>The five devices on the chain dominate everything.</strong> In the documented network, the provider link, media converter, router, proxy and core switch are all articulation points. Losing any one is a building-wide outage, whatever the floor wiring.</li>
+<li><strong>Floor wiring changes the small numbers, not the big ones.</strong> Chaining switches on a floor makes the first switch on each floor cut off the whole floor (12 to 14 computers instead of 4 to 6), and lowers the average from 73.9 % to 70.6 %. It does not change the five building-wide failures. The main conclusion does not depend on the uplink assumption.</li>
+<li><strong>The improved design has no articulation points.</strong> Every floor switch has two independent paths to the Internet. The only failures left are single floor switches, each affecting the 4 to 6 computers plugged into it, which a spare switch fixes in minutes.</li>
+<li><strong>Shorter path.</strong> Taking the proxy out of the forwarding path means a packet crosses four or five devices instead of six on the way to a provider.</li>
+</ul>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>The per-floor split of switches and computers is assumed. The totals are from the paper.</li>
+<li>Devices are modelled as simply working or not working. Partial failures, overload and link speed are not modelled, so the analysis does not show that the second provider may be slower.</li>
+<li>The improved design assumes browsers fall back to direct access when the proxy is down (the PAC file). Without that fallback, the proxy would still stop web browsing, though not other traffic.</li>
+<li>A failure of the building’s power is outside the graph. The UPS units in phase 2 address it.</li>
+</ul>
+<h2 id="verification-test-plan-packet-tracer-lab">Verification test plan (Packet Tracer lab)</h2>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Test</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>ipconfig</code> on a PC in each floor VLAN</td>
+<td>Address from that floor’s /27, gateway .1 of the block</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ping between PCs on two different floors</td>
+<td>Succeeds; <code>tracert</code> shows one hop through the core gateway</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Ping 8.8.8.8 (simulated Internet server) from a PC</td>
+<td>Succeeds through Router 1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Shut down Router 1</td>
+<td>Ping resumes through Router 2 within seconds (floating route)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Shut down Core 1</td>
+<td>Core 2 becomes HSRP active; pings resume</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Unplug one uplink of a floor switch</td>
+<td>Spanning tree unblocks the other uplink; pings resume</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Power off the proxy server</td>
+<td>Internet still works for the PCs</td>
+</tr>
+<tr>
+<td>8</td>
+<td>PC in WIFI-GUEST pings a floor-VLAN PC</td>
+<td>Fails (blocked by access list); Internet works</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>show standby brief</code> and <code>show spanning-tree</code> on the cores</td>
+<td>Core 1 active and root, Core 2 standby</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>show etherchannel summary</code></td>
+<td>Port-channel up with two member links</td>
+</tr>
+</tbody>
+</table></div>
+
+      </div>
+
+      <div class="src-strip">
+        <span class="lbl">Real data from</span>
+        <a class="chip-src thesis" href="http://paper.ijcsns.org/07_book/202404/20240416.pdf" target="_blank" rel="noopener">📄 Goni &amp; Shameem, IJCSNS 2024 (PDF)</a>
+        <a class="chip-src uni" href="https://baec.portal.gov.bd/" target="_blank" rel="noopener">🏛 Bangladesh Atomic Energy Commission</a>
+        <span class="break"></span>
+        <span class="lbl">Get the project</span>
+        <a class="chip-src pdf" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.pdf" target="_blank" rel="noopener">⬇ PDF</a>
+        <a class="chip-src docx" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.docx" target="_blank" rel="noopener">⬇ Word (.docx)</a>
+        <a class="chip-src gh" href="https://github.com/FahadJrdev/computer-network-topology" target="_blank" rel="noopener">GitHub repository</a>
+        <span class="disclaimer">The diagrams, analysis and improved design are this project's own work. This is a desk
+        study of a published 2024 paper; no BAEC system was contacted, and nothing here describes the network today.</span>
+      </div>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

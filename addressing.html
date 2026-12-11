@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP addressing and subnetting · BAEC HQ computer network project</title>
+<meta name="description" content="IP addressing and subnetting: BAEC Head Quarter computer network topology project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("cnt.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("cnt.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="addressing">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">IP addressing and subnetting</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">05 · Analysis</p>
+      <h1>IP addressing and subnetting</h1>
+
+      <section class="plain">
+        <p class="plain-label">In plain words</p>
+        <p>The paper's diagram contains real addresses, which makes it a good subnetting exercise. The
+        router-to-server link is a <strong>/29</strong>: 8 addresses, 6 usable, 2 used. The office LAN is a
+        <strong>/24</strong>: 254 usable addresses for about 92 computers.</p>
+        <p>The /24 is big enough. The problem is that it is <strong>one</strong> network for seven floors.
+        The improved design splits it into one VLAN per floor plus Wi-Fi, servers and management, using VLSM
+        so each subnet is just the right size. Try any of the subnets in the calculator below.</p>
+      </section>
+
+
+      <div class="calc" data-subnet-calc>
+        <p class="calc-title">Subnet calculator</p>
+        <div class="calc-row">
+          <input class="search" data-calc-in type="text" value="123.49.39.100/29" aria-label="IP address with prefix, for example 192.168.10.0/24" spellcheck="false">
+          <button class="btn" type="button" data-calc-go>Calculate</button>
+        </div>
+        <div class="calc-presets">
+          <span>Try:</span>
+          <button class="chip" type="button" data-calc-preset="123.49.39.100/29">WAN /29</button>
+          <button class="chip" type="button" data-calc-preset="192.168.10.1/24">LAN /24</button>
+          <button class="chip" type="button" data-calc-preset="10.10.2.33/27">3rd floor /27</button>
+          <button class="chip" type="button" data-calc-preset="10.10.1.129/26">MGMT /26</button>
+          <button class="chip" type="button" data-calc-preset="10.10.255.1/30">Router link /30</button>
+        </div>
+        <dl class="kv calc-out" data-calc-out></dl>
+      </div>
+
+      <div class="chapter">
+<h2 id="the-two-documented-subnets">The two documented subnets</h2>
+<p>The paper’s Figure 1 shows two IPv4 subnets.</p>
+<p><strong>The WAN segment between router and proxy: 123.49.39.96/29.</strong> The proxy’s WAN address is 123.49.39.100 with mask 255.255.255.248. A mask of 255.255.255.248 has 29 one-bits, so the prefix is /29 and the block holds 2^(32−29) = <strong>8 addresses</strong>. Blocks of 8 start at multiples of 8, so .100 lies in the block <strong>.96 to .103</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Address</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>123.49.39.96</td>
+<td>Network address</td>
+</tr>
+<tr>
+<td>123.49.39.97</td>
+<td>Router Gi0/1, the proxy’s gateway</td>
+</tr>
+<tr>
+<td>123.49.39.98 – .99</td>
+<td>Free (public, usable)</td>
+</tr>
+<tr>
+<td>123.49.39.100</td>
+<td>Proxy server WAN port</td>
+</tr>
+<tr>
+<td>123.49.39.101 – .102</td>
+<td>Free (public, usable)</td>
+</tr>
+<tr>
+<td>123.49.39.103</td>
+<td>Broadcast address</td>
+</tr>
+</tbody>
+</table></div>
+<p>So the /29 gives <strong>6 usable</strong> public addresses, of which 2 are used. The 4 free ones could host public services such as a web or mail server.</p>
+<p><strong>The LAN: 192.168.10.0/24.</strong> The proxy’s LAN port is 192.168.10.1 with mask 255.255.255.0, so the LAN is 192.168.10.0/24: 256 addresses, of which <strong>254 are usable</strong> (192.168.10.1 to 192.168.10.254). This is a private range (RFC 1918), not routable on the Internet, so traffic from the LAN must be translated (NAT) or proxied before it leaves the building. With 92 computers the LAN uses <strong>36.2 %</strong> of its addresses.</p>
+<p><strong>The provider link.</strong> The router’s Gi0/0 is 123.49.52.41 and the provider side is 123.49.52.42. The mask is not shown; a point-to-point link like this is normally a /30 (4 addresses, 2 usable), which fits these two addresses exactly (ASSUMED).</p>
+<h2 id="is-one-24-enough">Is one /24 enough?</h2>
+<p>For address count, yes: 254 addresses for about 92 computers leaves room to grow to nearly three times the size. The problem with one /24 is not its size but its <strong>flatness</strong> (weakness N3): one broadcast domain for the whole building, and no way to treat floors or groups of users differently. Adding staff Wi-Fi (perhaps 180 laptops and phones) and guest Wi-Fi to this one subnet would exhaust it and mix visitors with staff.</p>
+<h2 id="a-vlsm-plan-for-the-improved-design">A VLSM plan for the improved design</h2>
+<p>Variable-length subnet masking (VLSM) gives each network a block sized to its needs instead of one size for all. The plan below takes the private block 10.10.0.0/16 and allocates the largest need first, which is what keeps VLSM blocks from overlapping. For each network the host requirement is rounded up to the next power of two, after adding 2 for the network and broadcast addresses: a need of 20 hosts needs 22 addresses, so a /27 (32 addresses, 30 usable).</p>
+<div class="tw"><table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>VLAN</th>
+<th>Name</th>
+<th>Hosts needed</th>
+<th>Subnet</th>
+<th>Mask</th>
+<th>Usable</th>
+<th>Gateway</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>FLOOR-GROUND</td>
+<td>20</td>
+<td>10.10.1.192/27</td>
+<td>255.255.255.224</td>
+<td>30</td>
+<td>10.10.1.193</td>
+</tr>
+<tr>
+<td>20</td>
+<td>FLOOR-1ST</td>
+<td>20</td>
+<td>10.10.1.224/27</td>
+<td>255.255.255.224</td>
+<td>30</td>
+<td>10.10.1.225</td>
+</tr>
+<tr>
+<td>30</td>
+<td>FLOOR-2ND</td>
+<td>20</td>
+<td>10.10.2.0/27</td>
+<td>255.255.255.224</td>
+<td>30</td>
+<td>10.10.2.1</td>
+</tr>
+<tr>
+<td>40</td>
+<td>FLOOR-3RD</td>
+<td>20</td>
+<td>10.10.2.32/27</td>
+<td>255.255.255.224</td>
+<td>30</td>
+<td>10.10.2.33</td>
+</tr>
+<tr>
+<td>50</td>
+<td>FLOOR-4TH</td>
+<td>18</td>
+<td>10.10.2.64/27</td>
+<td>255.255.255.224</td>
+<td>30</td>
+<td>10.10.2.65</td>
+</tr>
+<tr>
+<td>60</td>
+<td>FLOOR-5TH</td>
+<td>18</td>
+<td>10.10.2.96/27</td>
+<td>255.255.255.224</td>
+<td>30</td>
+<td>10.10.2.97</td>
+</tr>
+<tr>
+<td>70</td>
+<td>FLOOR-6TH</td>
+<td>18</td>
+<td>10.10.2.128/27</td>
+<td>255.255.255.224</td>
+<td>30</td>
+<td>10.10.2.129</td>
+</tr>
+<tr>
+<td>99</td>
+<td>MGMT</td>
+<td>40</td>
+<td>10.10.1.128/26</td>
+<td>255.255.255.192</td>
+<td>62</td>
+<td>10.10.1.129</td>
+</tr>
+<tr>
+<td>100</td>
+<td>SERVERS</td>
+<td>8</td>
+<td>10.10.2.160/28</td>
+<td>255.255.255.240</td>
+<td>14</td>
+<td>10.10.2.161</td>
+</tr>
+<tr>
+<td>110</td>
+<td>WIFI-STAFF</td>
+<td>180</td>
+<td>10.10.0.0/24</td>
+<td>255.255.255.0</td>
+<td>254</td>
+<td>10.10.0.1</td>
+</tr>
+<tr>
+<td>120</td>
+<td>WIFI-GUEST</td>
+<td>100</td>
+<td>10.10.1.0/25</td>
+<td>255.255.255.128</td>
+<td>126</td>
+<td>10.10.1.1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Floor needs are the floor’s computers plus 6 for printers and growth. Management covers the 18 floor switches, 2 core switches, 2 routers, 14 access points and UPS cards. Staff Wi-Fi assumes about two devices per person (ASSUMED). The four point-to-point links between the routers and the core switches use /30 blocks from 10.10.255.0/28: 10.10.255.0/30, .4/30, .8/30 and .12/30.</p>
+<p>The whole plan uses addresses 10.10.0.0 to 10.10.2.175 plus one /28 for the links, about 1 % of the /16, so every network can grow without renumbering.</p>
+<figure class="fig">
+<img src="figures/fig-subnets.svg" alt="Figure 7. Address space: the documented flat /24 (orange) against each subnet of the VLSM plan (indigo). The light bar is the usable size; the dark bar is what is needed now." />
+<figcaption aria-hidden="true">Figure 7. Address space: the documented flat /24 (orange) against each subnet of the VLSM plan (indigo). The light bar is the usable size; the dark bar is what is needed now.</figcaption>
+</figure>
+
+      </div>
+
+      <div class="src-strip">
+        <span class="lbl">Real data from</span>
+        <a class="chip-src thesis" href="http://paper.ijcsns.org/07_book/202404/20240416.pdf" target="_blank" rel="noopener">📄 Goni &amp; Shameem, IJCSNS 2024 (PDF)</a>
+        <a class="chip-src uni" href="https://baec.portal.gov.bd/" target="_blank" rel="noopener">🏛 Bangladesh Atomic Energy Commission</a>
+        <span class="break"></span>
+        <span class="lbl">Get the project</span>
+        <a class="chip-src pdf" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.pdf" target="_blank" rel="noopener">⬇ PDF</a>
+        <a class="chip-src docx" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.docx" target="_blank" rel="noopener">⬇ Word (.docx)</a>
+        <a class="chip-src gh" href="https://github.com/FahadJrdev/computer-network-topology" target="_blank" rel="noopener">GitHub repository</a>
+        <span class="disclaimer">The diagrams, analysis and improved design are this project's own work. This is a desk
+        study of a published 2024 paper; no BAEC system was contacted, and nothing here describes the network today.</span>
+      </div>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

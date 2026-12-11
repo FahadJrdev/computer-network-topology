@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Improved design · BAEC HQ computer network project</title>
+<meta name="description" content="Improved design: BAEC Head Quarter computer network topology project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("cnt.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("cnt.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="redesign">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">Improved design</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">06 · The improved design</p>
+      <h1>Improved design</h1>
+
+      <section class="plain">
+        <p class="plain-label">In plain words</p>
+        <p>The improved design keeps the cables, the Cisco 2901 router and the Dell T320 proxy. What changes
+        is the shape at the top. Instead of one chain, there are two of everything that everybody depends on:
+        two Internet providers, two routers and two core switches, and every floor switch is cabled to both
+        cores.</p>
+        <p>The proxy server moves to the side, so it still caches web pages but no longer has to be working
+        for the building to stay online. Each floor gets its own VLAN, and Wi-Fi arrives on every floor,
+        which the paper itself listed as future work.</p>
+      </section>
+
+
+      <div class="chapter">
+<h2 id="design-goals">Design goals</h2>
+<ol type="1">
+<li><strong>No single device should disconnect the whole building.</strong> (Fixes N1 and N2.)</li>
+<li><strong>One VLAN per floor</strong>, plus separate VLANs for management, servers, staff Wi-Fi and guests. (Fixes N3.)</li>
+<li><strong>Wi-Fi on every floor</strong>, as the paper itself planned. (Fixes N4.)</li>
+<li><strong>Keep what works</strong>: the Cat-6 cabling, the Cisco 2901 (until it is replaced), the Dell T320 and the Squid cache.</li>
+<li><strong>Affordable in phases</strong>, so that each step improves the network on its own.</li>
+</ol>
+<h2 id="proposed-topology">Proposed topology</h2>
+<figure class="fig">
+<img src="figures/fig-improved.svg" alt="Figure 8. The improved design: two providers, two edge routers, two Layer 3 core switches joined by an EtherChannel, every floor switch with one uplink to each core, Wi-Fi access points on every floor, and the proxy server moved into a server VLAN off the forwarding path." />
+<figcaption aria-hidden="true">Figure 8. The improved design: two providers, two edge routers, two Layer 3 core switches joined by an EtherChannel, every floor switch with one uplink to each core, Wi-Fi access points on every floor, and the proxy server moved into a server VLAN off the forwarding path.</figcaption>
+</figure>
+<p>The design is a <strong>two-tier collapsed core</strong>, a hybrid topology: a small redundant core at the top and stars below it.</p>
+<ul>
+<li><strong>Internet edge.</strong> BTCL stays as the first provider. A second provider enters the building by a different route, so one dug-up cable cannot cut both. Each provider ends on its own router: the existing Cisco 2901 and a second router. Each router performs NAT for its provider.</li>
+<li><strong>Core.</strong> Two Layer 3 switches replace the single Cisco 2960 as the core. They are the default gateways for every VLAN, using HSRP: Core 1 is active and Core 2 takes over the gateway address within seconds if Core 1 fails. Two links bundled as an EtherChannel join them. Core 1 is the spanning-tree root, Core 2 the backup root.</li>
+<li><strong>Routing to the Internet.</strong> Each core has a default route to Router 1 and a backup (“floating”) default route to Router 2 with a higher administrative distance. If Router 1 or its link fails, traffic moves to Router 2. On real equipment, IP SLA tracking also detects a failure beyond the router, inside the provider.</li>
+<li><strong>Access layer.</strong> Every floor switch has two uplinks, one to each core switch. Spanning tree blocks one uplink in normal operation and opens it if the other fails. Unmanaged floor switches are replaced with managed, PoE-capable switches over time (phase 3), so that every switch can carry VLANs and power the access points.</li>
+<li><strong>Wi-Fi.</strong> Two access points per floor, 14 in total, powered from the floor switches (PoE). They broadcast two networks: staff Wi-Fi (VLAN 110) and guest Wi-Fi (VLAN 120), which reaches the Internet only.</li>
+<li><strong>Servers off the path.</strong> The Dell T320 moves into the server VLAN with the DHCP/DNS service and a monitoring server. Browsers find the proxy through a proxy auto-configuration (PAC) file that says “use the proxy, and if it does not answer, go direct”. The proxy keeps its cache and its user control, but if it stops, browsing continues.</li>
+<li><strong>Power and monitoring.</strong> A UPS in every wiring closet and for the core and servers, and SNMP monitoring of every switch, router and UPS, as the paper’s conclusion asks for.</li>
+</ul>
+<h2 id="why-not-a-full-three-layer-design">Why not a full three-layer design?</h2>
+<p>A separate distribution layer makes sense when there are several buildings or many wiring closets per floor. In one seven-floor building, the two core switches can do the distribution job too. A third layer would add devices, cost and failure points without adding a path the collapsed core does not already have.</p>
+<h2 id="an-alternative-for-the-access-layer">An alternative for the access layer</h2>
+<p>The design keeps 18 floor switches so the comparison with the documented network is fair. A cleaner alternative is <strong>one 48-port PoE switch per floor</strong>: 7 access switches instead of 18, fewer devices to manage, and every port on a floor in one place. The trade-off is the size of a failure. One switch failing would disconnect a whole floor (12 to 14 computers) instead of 4 to 6. With dual uplinks and a cold spare switch on the shelf, many network teams accept that trade.</p>
+<h2 id="vlans-and-addressing">VLANs and addressing</h2>
+<p>Each floor gets its own VLAN and /27 subnet (<a href="addressing.html">Chapter 5</a>). The core switches route between VLANs, so a computer on the third floor still reaches the file server or a colleague on the first floor, but broadcasts stay on their own floor. DHCP runs on a server in the server VLAN; the core switches relay requests to it with <code>ip helper-address</code>. Management traffic (SSH to switches, SNMP) uses VLAN 99 only.</p>
+<h2 id="comparison">Comparison</h2>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Property</th>
+<th>As documented</th>
+<th>Improved design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Topology</td>
+<td>Tree (extended star)</td>
+<td>Hybrid: redundant collapsed core + stars</td>
+</tr>
+<tr>
+<td>Internet providers</td>
+<td>1 (BTCL)</td>
+<td>2 (BTCL + a second provider)</td>
+</tr>
+<tr>
+<td>Routers</td>
+<td>1 (Cisco 2901)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Core switches</td>
+<td>1 (Cisco 2960, Layer 2)</td>
+<td>2 Layer 3 switches with HSRP</td>
+</tr>
+<tr>
+<td>Floor switch uplinks</td>
+<td>1 each</td>
+<td>2 each (one per core)</td>
+</tr>
+<tr>
+<td>Proxy server</td>
+<td>In the forwarding path, LAN gateway</td>
+<td>In the server VLAN, off the path</td>
+</tr>
+<tr>
+<td>Subnets</td>
+<td>1 LAN /24</td>
+<td>11 VLANs with VLSM + 4 × /30 links</td>
+</tr>
+<tr>
+<td>Broadcast domains</td>
+<td>1</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Wi-Fi</td>
+<td>None</td>
+<td>14 access points, staff and guest networks</td>
+</tr>
+<tr>
+<td>Devices that disconnect everyone</td>
+<td>5</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+
+      </div>
+
+      <div class="src-strip">
+        <span class="lbl">Real data from</span>
+        <a class="chip-src thesis" href="http://paper.ijcsns.org/07_book/202404/20240416.pdf" target="_blank" rel="noopener">📄 Goni &amp; Shameem, IJCSNS 2024 (PDF)</a>
+        <a class="chip-src uni" href="https://baec.portal.gov.bd/" target="_blank" rel="noopener">🏛 Bangladesh Atomic Energy Commission</a>
+        <span class="break"></span>
+        <span class="lbl">Get the project</span>
+        <a class="chip-src pdf" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.pdf" target="_blank" rel="noopener">⬇ PDF</a>
+        <a class="chip-src docx" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.docx" target="_blank" rel="noopener">⬇ Word (.docx)</a>
+        <a class="chip-src gh" href="https://github.com/FahadJrdev/computer-network-topology" target="_blank" rel="noopener">GitHub repository</a>
+        <span class="disclaimer">The diagrams, analysis and improved design are this project's own work. This is a desk
+        study of a published 2024 paper; no BAEC system was contacted, and nothing here describes the network today.</span>
+      </div>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,875 @@
+{
+  "floors": {
+    "Ground": {
+      "switches": 3,
+      "computers": 14
+    },
+    "1st": {
+      "switches": 3,
+      "computers": 14
+    },
+    "2nd": {
+      "switches": 3,
+      "computers": 14
+    },
+    "3rd": {
+      "switches": 3,
+      "computers": 14
+    },
+    "4th": {
+      "switches": 2,
+      "computers": 12
+    },
+    "5th": {
+      "switches": 2,
+      "computers": 12
+    },
+    "6th": {
+      "switches": 2,
+      "computers": 12
+    }
+  },
+  "switches": [
+    {
+      "floor": "Ground",
+      "switch": "SW01",
+      "computers": 5
+    },
+    {
+      "floor": "Ground",
+      "switch": "SW02",
+      "computers": 5
+    },
+    {
+      "floor": "Ground",
+      "switch": "SW03",
+      "computers": 4
+    },
+    {
+      "floor": "1st",
+      "switch": "SW04",
+      "computers": 5
+    },
+    {
+      "floor": "1st",
+      "switch": "SW05",
+      "computers": 5
+    },
+    {
+      "floor": "1st",
+      "switch": "SW06",
+      "computers": 4
+    },
+    {
+      "floor": "2nd",
+      "switch": "SW07",
+      "computers": 5
+    },
+    {
+      "floor": "2nd",
+      "switch": "SW08",
+      "computers": 5
+    },
+    {
+      "floor": "2nd",
+      "switch": "SW09",
+      "computers": 4
+    },
+    {
+      "floor": "3rd",
+      "switch": "SW10",
+      "computers": 5
+    },
+    {
+      "floor": "3rd",
+      "switch": "SW11",
+      "computers": 5
+    },
+    {
+      "floor": "3rd",
+      "switch": "SW12",
+      "computers": 4
+    },
+    {
+      "floor": "4th",
+      "switch": "SW13",
+      "computers": 6
+    },
+    {
+      "floor": "4th",
+      "switch": "SW14",
+      "computers": 6
+    },
+    {
+      "floor": "5th",
+      "switch": "SW15",
+      "computers": 6
+    },
+    {
+      "floor": "5th",
+      "switch": "SW16",
+      "computers": 6
+    },
+    {
+      "floor": "6th",
+      "switch": "SW17",
+      "computers": 6
+    },
+    {
+      "floor": "6th",
+      "switch": "SW18",
+      "computers": 6
+    }
+  ],
+  "total_computers": 92,
+  "results": {
+    "documented": {
+      "design": "documented",
+      "devices": 23,
+      "links": 23,
+      "computers": 92,
+      "articulation_points": [
+        "BTCL",
+        "Core 2960",
+        "Media converter",
+        "Proxy T320",
+        "Router 2901"
+      ],
+      "devices_that_cut_everyone": [
+        "BTCL",
+        "Core 2960",
+        "Media converter",
+        "Proxy T320",
+        "Router 2901"
+      ],
+      "failures": [
+        {
+          "device": "BTCL",
+          "pcs_connected": 0,
+          "pcs_cut_off": 92,
+          "percent": 0.0
+        },
+        {
+          "device": "Core 2960",
+          "pcs_connected": 0,
+          "pcs_cut_off": 92,
+          "percent": 0.0
+        },
+        {
+          "device": "Media converter",
+          "pcs_connected": 0,
+          "pcs_cut_off": 92,
+          "percent": 0.0
+        },
+        {
+          "device": "Proxy T320",
+          "pcs_connected": 0,
+          "pcs_cut_off": 92,
+          "percent": 0.0
+        },
+        {
+          "device": "Router 2901",
+          "pcs_connected": 0,
+          "pcs_cut_off": 92,
+          "percent": 0.0
+        },
+        {
+          "device": "SW01",
+          "pcs_connected": 87,
+          "pcs_cut_off": 5,
+          "percent": 94.6
+        },
+        {
+          "device": "SW02",
+          "pcs_connected": 87,
+          "pcs_cut_off": 5,
+          "percent": 94.6
+        },
+        {
+          "device": "SW03",
+          "pcs_connected": 88,
+          "pcs_cut_off": 4,
+          "percent": 95.7
+        },
+        {
+          "device": "SW04",
+          "pcs_connected": 87,
+          "pcs_cut_off": 5,
+          "percent": 94.6
+        },
+        {
+          "device": "SW05",
+          "pcs_connected": 87,
+          "pcs_cut_off": 5,
+          "percent": 94.6
+        },
+        {
+          "device": "SW06",
+          "pcs_connected": 88,
+          "pcs_cut_off": 4,
+          "percent": 95.7
+        },
+        {
+          "device": "SW07",
+          "pcs_connected": 87,
+          "pcs_cut_off": 5,
+          "percent": 94.6
+        },
+        {
+          "device": "SW08",
+          "pcs_connected": 87,
+          "pcs_cut_off": 5,
+          "percent": 94.6
+        },
+        {
+          "device": "SW09",
+          "pcs_connected": 88,
+          "pcs_cut_off": 4,
+          "percent": 95.7
+        },
+        {
+          "device": "SW10",
+          "pcs_connected": 87,
+          "pcs_cut_off": 5,
+          "percent": 94.6
+        },
+        {
+          "device": "SW11",
+          "pcs_connected": 87,
+          "pcs_cut_off": 5,
+          "percent": 94.6
+        },
+        {
+          "device": "SW12",
+          "pcs_connected": 88,
+          "pcs_cut_off": 4,
+          "percent": 95.7
+        },
+        {
+          "device": "SW13",
+          "pcs_connected": 86,
+          "pcs_cut_off": 6,
+          "percent": 93.5
+        },
+        {
+          "device": "SW14",
+          "pcs_connected": 86,
+          "pcs_cut_off": 6,
+          "percent": 93.5
+        },
+        {
+          "device": "SW15",
+          "pcs_connected": 86,
+          "pcs_cut_off": 6,
+          "percent": 93.5
+        },
+        {
+          "device": "SW16",
+          "pcs_connected": 86,
+          "pcs_cut_off": 6,
+          "percent": 93.5
+        },
+        {
+          "device": "SW17",
+          "pcs_connected": 86,
+          "pcs_cut_off": 6,
+          "percent": 93.5
+        },
+        {
+          "device": "SW18",
+          "pcs_connected": 86,
+          "pcs_cut_off": 6,
+          "percent": 93.5
+        }
+      ],
+      "mean_percent_after_single_failure": 73.9,
+      "worst_case": {
+        "device": "BTCL",
+        "pcs_connected": 0,
+        "pcs_cut_off": 92,
+        "percent": 0.0
+      },
+      "independent_paths_floor_switch_to_internet": 1,
+      "hops_pc_to_internet": [
+        6,
+        6
+      ]
+    },
+    "documented_chain": {
+      "design": "documented_chain",
+      "devices": 23,
+      "links": 23,
+      "computers": 92,
+      "articulation_points": [
+        "BTCL",
+        "Core 2960",
+        "Media converter",
+        "Proxy T320",
+        "Router 2901",
+        "SW01",
+        "SW02",
+        "SW04",
+        "SW05",
+        "SW07",
+        "SW08",
+        "SW10",
+        "SW11",
+        "SW13",
+        "SW15",
+        "SW17"
+      ],
+      "devices_that_cut_everyone": [
+        "BTCL",
+        "Core 2960",
+        "Media converter",
+        "Proxy T320",
+        "Router 2901"
+      ],
+      "failures": [
+        {
+          "device": "BTCL",
+          "pcs_connected": 0,
+          "pcs_cut_off": 92,
+          "percent": 0.0
+        },
+        {
+          "device": "Core 2960",
+          "pcs_connected": 0,
+          "pcs_cut_off": 92,
+          "percent": 0.0
+        },
+        {
+          "device": "Media converter",
+          "pcs_connected": 0,
+          "pcs_cut_off": 92,
+          "percent": 0.0
+        },
+        {
+          "device": "Proxy T320",
+          "pcs_connected": 0,
+          "pcs_cut_off": 92,
+          "percent": 0.0
+        },
+        {
+          "device": "Router 2901",
+          "pcs_connected": 0,
+          "pcs_cut_off": 92,
+          "percent": 0.0
+        },
+        {
+          "device": "SW01",
+          "pcs_connected": 78,
+          "pcs_cut_off": 14,
+          "percent": 84.8
+        },
+        {
+          "device": "SW02",
+          "pcs_connected": 83,
+          "pcs_cut_off": 9,
+          "percent": 90.2
+        },
+        {
+          "device": "SW03",
+          "pcs_connected": 88,
+          "pcs_cut_off": 4,
+          "percent": 95.7
+        },
+        {
+          "device": "SW04",
+          "pcs_connected": 78,
+          "pcs_cut_off": 14,
+          "percent": 84.8
+        },
+        {
+          "device": "SW05",
+          "pcs_connected": 83,
+          "pcs_cut_off": 9,
+          "percent": 90.2
+        },
+        {
+          "device": "SW06",
+          "pcs_connected": 88,
+          "pcs_cut_off": 4,
+          "percent": 95.7
+        },
+        {
+          "device": "SW07",
+          "pcs_connected": 78,
+          "pcs_cut_off": 14,
+          "percent": 84.8
+        },
+        {
+          "device": "SW08",
+          "pcs_connected": 83,
+          "pcs_cut_off": 9,
+          "percent": 90.2
+        },
+        {
+          "device": "SW09",
+          "pcs_connected": 88,
+          "pcs_cut_off": 4,
+          "percent": 95.7
+        },
+        {
+          "device": "SW10",
+          "pcs_connected": 78,
+          "pcs_cut_off": 14,
+          "percent": 84.8
+        },
+        {
+          "device": "SW11",
+          "pcs_connected": 83,
+          "pcs_cut_off": 9,
+          "percent": 90.2
+        },
+        {
+          "device": "SW12",
+          "pcs_connected": 88,
+          "pcs_cut_off": 4,
+          "percent": 95.7
+        },
+        {
+          "device": "SW13",
+          "pcs_connected": 80,
+          "pcs_cut_off": 12,
+          "percent": 87.0
+        },
+        {
+          "device": "SW14",
+          "pcs_connected": 86,
+          "pcs_cut_off": 6,
+          "percent": 93.5
+        },
+        {
+          "device": "SW15",
+          "pcs_connected": 80,
+          "pcs_cut_off": 12,
+          "percent": 87.0
+        },
+        {
+          "device": "SW16",
+          "pcs_connected": 86,
+          "pcs_cut_off": 6,
+          "percent": 93.5
+        },
+        {
+          "device": "SW17",
+          "pcs_connected": 80,
+          "pcs_cut_off": 12,
+          "percent": 87.0
+        },
+        {
+          "device": "SW18",
+          "pcs_connected": 86,
+          "pcs_cut_off": 6,
+          "percent": 93.5
+        }
+      ],
+      "mean_percent_after_single_failure": 70.6,
+      "worst_case": {
+        "device": "BTCL",
+        "pcs_connected": 0,
+        "pcs_cut_off": 92,
+        "percent": 0.0
+      },
+      "independent_paths_floor_switch_to_internet": 1,
+      "hops_pc_to_internet": [
+        6,
+        8
+      ]
+    },
+    "improved": {
+      "design": "improved",
+      "devices": 26,
+      "links": 49,
+      "computers": 92,
+      "articulation_points": [],
+      "devices_that_cut_everyone": [],
+      "failures": [
+        {
+          "device": "BTCL",
+          "pcs_connected": 92,
+          "pcs_cut_off": 0,
+          "percent": 100.0
+        },
+        {
+          "device": "Core-1",
+          "pcs_connected": 92,
+          "pcs_cut_off": 0,
+          "percent": 100.0
+        },
+        {
+          "device": "Core-2",
+          "pcs_connected": 92,
+          "pcs_cut_off": 0,
+          "percent": 100.0
+        },
+        {
+          "device": "ISP-2",
+          "pcs_connected": 92,
+          "pcs_cut_off": 0,
+          "percent": 100.0
+        },
+        {
+          "device": "Media converter",
+          "pcs_connected": 92,
+          "pcs_cut_off": 0,
+          "percent": 100.0
+        },
+        {
+          "device": "Proxy T320",
+          "pcs_connected": 92,
+          "pcs_cut_off": 0,
+          "percent": 100.0
+        },
+        {
+          "device": "Router 2901",
+          "pcs_connected": 92,
+          "pcs_cut_off": 0,
+          "percent": 100.0
+        },
+        {
+          "device": "Router-2",
+          "pcs_connected": 92,
+          "pcs_cut_off": 0,
+          "percent": 100.0
+        },
+        {
+          "device": "SW01",
+          "pcs_connected": 87,
+          "pcs_cut_off": 5,
+          "percent": 94.6
+        },
+        {
+          "device": "SW02",
+          "pcs_connected": 87,
+          "pcs_cut_off": 5,
+          "percent": 94.6
+        },
+        {
+          "device": "SW03",
+          "pcs_connected": 88,
+          "pcs_cut_off": 4,
+          "percent": 95.7
+        },
+        {
+          "device": "SW04",
+          "pcs_connected": 87,
+          "pcs_cut_off": 5,
+          "percent": 94.6
+        },
+        {
+          "device": "SW05",
+          "pcs_connected": 87,
+          "pcs_cut_off": 5,
+          "percent": 94.6
+        },
+        {
+          "device": "SW06",
+          "pcs_connected": 88,
+          "pcs_cut_off": 4,
+          "percent": 95.7
+        },
+        {
+          "device": "SW07",
+          "pcs_connected": 87,
+          "pcs_cut_off": 5,
+          "percent": 94.6
+        },
+        {
+          "device": "SW08",
+          "pcs_connected": 87,
+          "pcs_cut_off": 5,
+          "percent": 94.6
+        },
+        {
+          "device": "SW09",
+          "pcs_connected": 88,
+          "pcs_cut_off": 4,
+          "percent": 95.7
+        },
+        {
+          "device": "SW10",
+          "pcs_connected": 87,
+          "pcs_cut_off": 5,
+          "percent": 94.6
+        },
+        {
+          "device": "SW11",
+          "pcs_connected": 87,
+          "pcs_cut_off": 5,
+          "percent": 94.6
+        },
+        {
+          "device": "SW12",
+          "pcs_connected": 88,
+          "pcs_cut_off": 4,
+          "percent": 95.7
+        },
+        {
+          "device": "SW13",
+          "pcs_connected": 86,
+          "pcs_cut_off": 6,
+          "percent": 93.5
+        },
+        {
+          "device": "SW14",
+          "pcs_connected": 86,
+          "pcs_cut_off": 6,
+          "percent": 93.5
+        },
+        {
+          "device": "SW15",
+          "pcs_connected": 86,
+          "pcs_cut_off": 6,
+          "percent": 93.5
+        },
+        {
+          "device": "SW16",
+          "pcs_connected": 86,
+          "pcs_cut_off": 6,
+          "percent": 93.5
+        },
+        {
+          "device": "SW17",
+          "pcs_connected": 86,
+          "pcs_cut_off": 6,
+          "percent": 93.5
+        },
+        {
+          "device": "SW18",
+          "pcs_connected": 86,
+          "pcs_cut_off": 6,
+          "percent": 93.5
+        }
+      ],
+      "mean_percent_after_single_failure": 96.2,
+      "worst_case": {
+        "device": "SW13",
+        "pcs_connected": 86,
+        "pcs_cut_off": 6,
+        "percent": 93.5
+      },
+      "independent_paths_floor_switch_to_internet": 2,
+      "hops_pc_to_internet": [
+        4,
+        4
+      ]
+    }
+  },
+  "addressing_documented": {
+    "wan_subnet": "123.49.39.96/29",
+    "wan_mask": "255.255.255.248",
+    "wan_usable": 6,
+    "wan_hosts": "123.49.39.97 - 123.49.39.102",
+    "wan_broadcast": "123.49.39.103",
+    "lan_subnet": "192.168.10.0/24",
+    "lan_usable": 254,
+    "lan_used_by_pcs": 92,
+    "lan_utilisation_percent": 36.2
+  },
+  "vlsm_plan": [
+    {
+      "vlan": 10,
+      "name": "FLOOR-GROUND",
+      "need": 20,
+      "subnet": "10.10.1.192/27",
+      "mask": "255.255.255.224",
+      "usable": 30,
+      "gateway": "10.10.1.193",
+      "range": "10.10.1.193 - 10.10.1.222",
+      "broadcast": "10.10.1.223",
+      "why": "14 computers + printers/growth"
+    },
+    {
+      "vlan": 20,
+      "name": "FLOOR-1ST",
+      "need": 20,
+      "subnet": "10.10.1.224/27",
+      "mask": "255.255.255.224",
+      "usable": 30,
+      "gateway": "10.10.1.225",
+      "range": "10.10.1.225 - 10.10.1.254",
+      "broadcast": "10.10.1.255",
+      "why": "14 computers + printers/growth"
+    },
+    {
+      "vlan": 30,
+      "name": "FLOOR-2ND",
+      "need": 20,
+      "subnet": "10.10.2.0/27",
+      "mask": "255.255.255.224",
+      "usable": 30,
+      "gateway": "10.10.2.1",
+      "range": "10.10.2.1 - 10.10.2.30",
+      "broadcast": "10.10.2.31",
+      "why": "14 computers + printers/growth"
+    },
+    {
+      "vlan": 40,
+      "name": "FLOOR-3RD",
+      "need": 20,
+      "subnet": "10.10.2.32/27",
+      "mask": "255.255.255.224",
+      "usable": 30,
+      "gateway": "10.10.2.33",
+      "range": "10.10.2.33 - 10.10.2.62",
+      "broadcast": "10.10.2.63",
+      "why": "14 computers + printers/growth"
+    },
+    {
+      "vlan": 50,
+      "name": "FLOOR-4TH",
+      "need": 18,
+      "subnet": "10.10.2.64/27",
+      "mask": "255.255.255.224",
+      "usable": 30,
+      "gateway": "10.10.2.65",
+      "range": "10.10.2.65 - 10.10.2.94",
+      "broadcast": "10.10.2.95",
+      "why": "12 computers + printers/growth"
+    },
+    {
+      "vlan": 60,
+      "name": "FLOOR-5TH",
+      "need": 18,
+      "subnet": "10.10.2.96/27",
+      "mask": "255.255.255.224",
+      "usable": 30,
+      "gateway": "10.10.2.97",
+      "range": "10.10.2.97 - 10.10.2.126",
+      "broadcast": "10.10.2.127",
+      "why": "12 computers + printers/growth"
+    },
+    {
+      "vlan": 70,
+      "name": "FLOOR-6TH",
+      "need": 18,
+      "subnet": "10.10.2.128/27",
+      "mask": "255.255.255.224",
+      "usable": 30,
+      "gateway": "10.10.2.129",
+      "range": "10.10.2.129 - 10.10.2.158",
+      "broadcast": "10.10.2.159",
+      "why": "12 computers + printers/growth"
+    },
+    {
+      "vlan": 99,
+      "name": "MGMT",
+      "need": 40,
+      "subnet": "10.10.1.128/26",
+      "mask": "255.255.255.192",
+      "usable": 62,
+      "gateway": "10.10.1.129",
+      "range": "10.10.1.129 - 10.10.1.190",
+      "broadcast": "10.10.1.191",
+      "why": "18 floor switches, 2 cores, 2 routers, 14 access points, UPS cards"
+    },
+    {
+      "vlan": 100,
+      "name": "SERVERS",
+      "need": 8,
+      "subnet": "10.10.2.160/28",
+      "mask": "255.255.255.240",
+      "usable": 14,
+      "gateway": "10.10.2.161",
+      "range": "10.10.2.161 - 10.10.2.174",
+      "broadcast": "10.10.2.175",
+      "why": "proxy, DHCP/DNS, monitoring, file server"
+    },
+    {
+      "vlan": 110,
+      "name": "WIFI-STAFF",
+      "need": 180,
+      "subnet": "10.10.0.0/24",
+      "mask": "255.255.255.0",
+      "usable": 254,
+      "gateway": "10.10.0.1",
+      "range": "10.10.0.1 - 10.10.0.254",
+      "broadcast": "10.10.0.255",
+      "why": "laptops and phones of staff (ASSUMED ~2 per person)"
+    },
+    {
+      "vlan": 120,
+      "name": "WIFI-GUEST",
+      "need": 100,
+      "subnet": "10.10.1.0/25",
+      "mask": "255.255.255.128",
+      "usable": 126,
+      "gateway": "10.10.1.1",
+      "range": "10.10.1.1 - 10.10.1.126",
+      "broadcast": "10.10.1.127",
+      "why": "visitors, Internet only"
+    }
+  ],
+  "p2p_links": [
+    {
+      "link": "Router 2901 - Core-1",
+      "subnet": "10.10.255.0/30",
+      "a": "10.10.255.1",
+      "b": "10.10.255.2"
+    },
+    {
+      "link": "Router 2901 - Core-2",
+      "subnet": "10.10.255.4/30",
+      "a": "10.10.255.5",
+      "b": "10.10.255.6"
+    },
+    {
+      "link": "Router-2 - Core-1",
+      "subnet": "10.10.255.8/30",
+      "a": "10.10.255.9",
+      "b": "10.10.255.10"
+    },
+    {
+      "link": "Router-2 - Core-2",
+      "subnet": "10.10.255.12/30",
+      "a": "10.10.255.13",
+      "b": "10.10.255.14"
+    }
+  ],
+  "tree_documented": [
+    "Internet",
+    "└── BTCL",
+    "    └── Media converter",
+    "        └── Router 2901",
+    "            └── Proxy T320",
+    "                └── Core 2960",
+    "                    ├── SW01",
+    "                    │   └── 5 computers",
+    "                    ├── SW02",
+    "                    │   └── 5 computers",
+    "                    ├── SW03",
+    "                    │   └── 4 computers",
+    "                    ├── SW04",
+    "                    │   └── 5 computers",
+    "                    ├── SW05",
+    "                    │   └── 5 computers",
+    "                    ├── SW06",
+    "                    │   └── 4 computers",
+    "                    ├── SW07",
+    "                    │   └── 5 computers",
+    "                    ├── SW08",
+    "                    │   └── 5 computers",
+    "                    ├── SW09",
+    "                    │   └── 4 computers",
+    "                    ├── SW10",
+    "                    │   └── 5 computers",
+    "                    ├── SW11",
+    "                    │   └── 5 computers",
+    "                    ├── SW12",
+    "                    │   └── 4 computers",
+    "                    ├── SW13",
+    "                    │   └── 6 computers",
+    "                    ├── SW14",
+    "                    │   └── 6 computers",
+    "                    ├── SW15",
+    "                    │   └── 6 computers",
+    "                    ├── SW16",
+    "                    │   └── 6 computers",
+    "                    ├── SW17",
+    "                    │   └── 6 computers",
+    "                    └── SW18",
+    "                        └── 6 computers"
+  ]
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conclusion and references · BAEC HQ computer network project</title>
+<meta name="description" content="Conclusion and references: BAEC Head Quarter computer network topology project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("cnt.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("cnt.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="conclusion">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">Conclusion and references</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">10 · Results</p>
+      <h1>Conclusion and references</h1>
+
+      <section class="plain">
+        <p class="plain-label">In plain words</p>
+        <p>The short version: a well-cabled, working network had five boxes in a row that each could take the
+        whole building offline. Doubling the few devices at the top, and moving the server aside, removes
+        every one of them.</p>
+        <p>The four lessons at the end are the ones worth saying out loud in a viva: topology decides what a
+        failure does, physical and logical topology are different pictures, sources must be read critically,
+        and a design has to fit the budget.</p>
+      </section>
+
+
+      <div class="chapter">
+<p>The BAEC Head Quarter LAN is a clean example of the most common building network: a <strong>tree</strong>, with more than 90 computers on seven floors connected through 18 floor switches to one core switch, and from there through one proxy server, one router and one media converter to one Internet provider. It is simple, it is well cabled, and according to its own engineers it fixed the Internet outages of the network before it.</p>
+<p>Seen as a topology, its weakness is the chain at the top. Five devices are each the only way through, so on average one random device failure leaves only 73.9 % of computers online, and five particular failures leave none. The proxy server, the most failure-prone of them, sits directly in that chain.</p>
+<p>The improved design keeps the cabling and the existing equipment and changes the shape at the top: two providers, two routers and two core switches, each floor switch connected to both cores, and the proxy moved beside the path instead of in it. One VLAN per floor with a VLSM plan splits the single broadcast domain into eleven, and adds the Wi-Fi the paper planned. With those changes, no single device disconnects the building, and 96.2 % of computers stay online on average after any single failure.</p>
+<p>Four lessons are worth saying out loud in a presentation:</p>
+<ol type="1">
+<li><strong>Topology decides what a failure does.</strong> In a tree, every device above you is a single point of failure for you.</li>
+<li><strong>Physical and logical topology are different pictures.</strong> The cabling here is a tree; the addressing is one flat network; the improvement changes both.</li>
+<li><strong>Read sources critically.</strong> The paper gives two different operating systems for the same server, and it does not give the floor-by-floor numbers, so they had to be assumed and labelled.</li>
+<li><strong>Design within the budget.</strong> The phased plan lets each step stand on its own, starting with work that costs almost nothing.</li>
+</ol>
+<h2 id="future-work">Future work</h2>
+<ul>
+<li>Visit the building (with permission) to record the real per-floor switch models and port counts, and rerun the analysis with them.</li>
+<li>Add link speeds to the graph model to simulate traffic during a failover.</li>
+<li>Plan Wi-Fi coverage per floor from the floor plans with a site survey.</li>
+<li>Move to IPv6 alongside IPv4 (dual stack), since Bangladeshi providers increasingly offer it.</li>
+</ul>
+<h2 id="references">References</h2>
+<ol type="1">
+<li>O. Goni and M. A. Shameem, “Design, Deployment and Implementation of Local Area Network (LAN) at BAEC Head Quarter,” <em>IJCSNS International Journal of Computer Science and Network Security</em>, vol. 24, no. 4, pp. 141–146, Apr. 2024. doi:10.22937/IJCSNS.2024.24.4.16. <a href="http://paper.ijcsns.org/07_book/202404/20240416.pdf" class="uri" target="_blank" rel="noopener">http://paper.ijcsns.org/07_book/202404/20240416.pdf</a></li>
+<li>Bangladesh Atomic Energy Commission, official portal. <a href="https://baec.portal.gov.bd/" class="uri" target="_blank" rel="noopener">https://baec.portal.gov.bd/</a></li>
+<li>A. S. Tanenbaum, N. Feamster and D. Wetherall, <em>Computer Networks</em>, 6th ed. Pearson, 2021.</li>
+<li>B. A. Forouzan, <em>Data Communications and Networking</em>, 5th ed. McGraw-Hill, 2013.</li>
+<li>Cisco Systems, “Campus LAN and Wireless LAN Solution Design Guide,” Cisco Validated Design. <a href="https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html" class="uri" target="_blank" rel="noopener">https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html</a></li>
+<li>Y. Rekhter et al., “Address Allocation for Private Internets,” RFC 1918, IETF, 1996. <a href="https://www.rfc-editor.org/rfc/rfc1918" class="uri" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc1918</a></li>
+<li>V. Fuller and T. Li, “Classless Inter-domain Routing (CIDR),” RFC 4632, IETF, 2006. <a href="https://www.rfc-editor.org/rfc/rfc4632" class="uri" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc4632</a></li>
+<li>Cisco Systems, “End-of-Sale and End-of-Life Announcement for the Cisco 2900 Series Integrated Services Routers,” EOL11158. <a href="https://www.cisco.com/c/en/us/products/collateral/routers/2900-series-integrated-services-routers-isr/eos-eol-notice-c51-737831.html" class="uri" target="_blank" rel="noopener">https://www.cisco.com/c/en/us/products/collateral/routers/2900-series-integrated-services-routers-isr/eos-eol-notice-c51-737831.html</a></li>
+<li>The CentOS Project, “CentOS Community Newsletter, December 2020” (CentOS 6 end of life, 30 November 2020). <a href="https://blog.centos.org/2020/12/centos-community-newsletter-december-2020-2012/" class="uri" target="_blank" rel="noopener">https://blog.centos.org/2020/12/centos-community-newsletter-december-2020-2012/</a></li>
+<li>A. Hagberg, D. Schult and P. Swart, “Exploring network structure, dynamics, and function using NetworkX,” <em>Proc. 7th Python in Science Conference (SciPy)</em>, 2008.</li>
+<li>IEEE 802.1Q, “Bridges and Bridged Networks” (VLANs and spanning tree), IEEE Standards Association.</li>
+<li>Squid Cache project, “Squid: Optimising Web Delivery.” <a href="http://www.squid-cache.org/" class="uri" target="_blank" rel="noopener">http://www.squid-cache.org/</a></li>
+</ol>
+
+      </div>
+
+      <div class="src-strip">
+        <span class="lbl">Real data from</span>
+        <a class="chip-src thesis" href="http://paper.ijcsns.org/07_book/202404/20240416.pdf" target="_blank" rel="noopener">📄 Goni &amp; Shameem, IJCSNS 2024 (PDF)</a>
+        <a class="chip-src uni" href="https://baec.portal.gov.bd/" target="_blank" rel="noopener">🏛 Bangladesh Atomic Energy Commission</a>
+        <span class="break"></span>
+        <span class="lbl">Get the project</span>
+        <a class="chip-src pdf" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.pdf" target="_blank" rel="noopener">⬇ PDF</a>
+        <a class="chip-src docx" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.docx" target="_blank" rel="noopener">⬇ Word (.docx)</a>
+        <a class="chip-src gh" href="https://github.com/FahadJrdev/computer-network-topology" target="_blank" rel="noopener">GitHub repository</a>
+        <span class="disclaimer">The diagrams, analysis and improved design are this project's own work. This is a desk
+        study of a published 2024 paper; no BAEC system was contacted, and nothing here describes the network today.</span>
+      </div>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

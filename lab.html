@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab and device configurations · BAEC HQ computer network project</title>
+<meta name="description" content="Lab and device configurations: BAEC Head Quarter computer network topology project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("cnt.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("cnt.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="lab">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">Lab and device configurations</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">08 · The improved design</p>
+      <h1>Lab and device configurations</h1>
+
+      <section class="plain">
+        <p class="plain-label">In plain words</p>
+        <p>Appendix A rebuilds the improved design in Cisco Packet Tracer, which most networking courses use:
+        two edge routers, two Layer 3 core switches with HSRP and an EtherChannel, floor switches with two
+        uplinks, and a DHCP server with one pool per VLAN.</p>
+        <p>Appendix B shows the documented proxy server's network setup in the CentOS style the paper
+        describes, a minimal Squid configuration, the proxy auto-config file that takes it off the critical
+        path, and the Windows commands for checking a workstation.</p>
+      </section>
+
+
+      <div class="chapter">
+<h2 id="appendix-a-lab-configuration-cisco-packet-tracer">Appendix A: Lab configuration (Cisco Packet Tracer)</h2>
+<p>The improved design can be rebuilt in Cisco Packet Tracer with a 2901 router for each edge router, a 3650-24PS Layer 3 switch for each core, 2960 switches for the floors (one per floor is enough for the lab), a server for DHCP, a server as the proxy, and a server named “Internet” at 8.8.8.8 behind two “ISP” routers. Interface names below match Packet Tracer’s default modules; adjust them to the devices you place.</p>
+<h3 class="unnumbered" id="a.1-router-1-cisco-2901-btcl">A.1 Router 1 (Cisco 2901, BTCL)</h3>
+<pre class="text"><code>hostname R1
+!
+interface GigabitEthernet0/0
+ description To ISP1 (BTCL) via media converter
+ ip address 123.49.52.41 255.255.255.252
+ ip nat outside
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description To Core-1
+ ip address 10.10.255.1 255.255.255.252
+ ip nat inside
+ no shutdown
+!
+interface GigabitEthernet0/0/0
+ description To Core-2 (HWIC/EHWIC port)
+ ip address 10.10.255.5 255.255.255.252
+ ip nat inside
+ no shutdown
+!
+access-list 10 permit 10.10.0.0 0.0.255.255
+ip nat inside source list 10 interface GigabitEthernet0/0 overload
+!
+ip route 0.0.0.0 0.0.0.0 123.49.52.42
+ip route 10.10.0.0 255.255.0.0 10.10.255.2
+ip route 10.10.0.0 255.255.0.0 10.10.255.6 5</code></pre>
+<h3 class="unnumbered" id="a.2-router-2-second-provider">A.2 Router 2 (second provider)</h3>
+<pre class="text"><code>hostname R2
+!
+interface GigabitEthernet0/0
+ description To ISP2
+ ip address 203.0.113.2 255.255.255.252
+ ip nat outside
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description To Core-1
+ ip address 10.10.255.9 255.255.255.252
+ ip nat inside
+ no shutdown
+!
+interface GigabitEthernet0/0/0
+ description To Core-2
+ ip address 10.10.255.13 255.255.255.252
+ ip nat inside
+ no shutdown
+!
+access-list 10 permit 10.10.0.0 0.0.255.255
+ip nat inside source list 10 interface GigabitEthernet0/0 overload
+!
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+ip route 10.10.0.0 255.255.0.0 10.10.255.14
+ip route 10.10.0.0 255.255.0.0 10.10.255.10 5</code></pre>
+<p>203.0.113.0/24 is a documentation range (RFC 5737), used here because the second provider is hypothetical.</p>
+<h3 class="unnumbered" id="a.3-core-1-layer-3-switch-hsrp-active-spanning-tree-root">A.3 Core 1 (Layer 3 switch, HSRP active, spanning-tree root)</h3>
+<pre class="text"><code>hostname CORE-1
+ip routing
+!
+vlan 10
+ name FLOOR-GROUND
+vlan 20
+ name FLOOR-1ST
+vlan 30
+ name FLOOR-2ND
+vlan 40
+ name FLOOR-3RD
+vlan 50
+ name FLOOR-4TH
+vlan 60
+ name FLOOR-5TH
+vlan 70
+ name FLOOR-6TH
+vlan 99
+ name MGMT
+vlan 100
+ name SERVERS
+vlan 110
+ name WIFI-STAFF
+vlan 120
+ name WIFI-GUEST
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,40,50,60,70,99,100,110,120 root primary
+!
+! --- EtherChannel to Core-2 ---
+interface range GigabitEthernet1/0/23 - 24
+ channel-group 1 mode active
+!
+interface Port-channel1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,99,100,110,120
+!
+! --- trunks down to the floor switches (one per floor in the lab) ---
+interface range GigabitEthernet1/0/1 - 7
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,99,110,120
+!
+! --- routed links to the edge routers ---
+interface GigabitEthernet1/0/20
+ description To R1
+ no switchport
+ ip address 10.10.255.2 255.255.255.252
+!
+interface GigabitEthernet1/0/21
+ description To R2
+ no switchport
+ ip address 10.10.255.10 255.255.255.252
+!
+! --- one gateway (SVI) per VLAN, shared with Core-2 by HSRP ---
+interface Vlan10
+ ip address 10.10.1.194 255.255.255.224
+ standby 10 ip 10.10.1.193
+ standby 10 priority 110
+ standby 10 preempt
+ ip helper-address 10.10.2.162
+!
+interface Vlan20
+ ip address 10.10.1.226 255.255.255.224
+ standby 20 ip 10.10.1.225
+ standby 20 priority 110
+ standby 20 preempt
+ ip helper-address 10.10.2.162
+!
+! ... Vlan30 to Vlan70 follow the same pattern with the addresses in <a href="addressing.html">Chapter 5</a> ...
+!
+interface Vlan99
+ ip address 10.10.1.130 255.255.255.192
+ standby 99 ip 10.10.1.129
+ standby 99 priority 110
+ standby 99 preempt
+!
+interface Vlan100
+ ip address 10.10.2.163 255.255.255.240
+ standby 100 ip 10.10.2.161
+ standby 100 priority 110
+ standby 100 preempt
+!
+interface Vlan110
+ ip address 10.10.0.2 255.255.255.0
+ standby 110 ip 10.10.0.1
+ standby 110 priority 110
+ standby 110 preempt
+ ip helper-address 10.10.2.162
+!
+interface Vlan120
+ ip address 10.10.1.2 255.255.255.128
+ standby 120 ip 10.10.1.1
+ standby 120 priority 110
+ standby 120 preempt
+ ip helper-address 10.10.2.162
+ ip access-group GUEST-IN in
+!
+! guests may reach DHCP/DNS and the Internet, nothing internal
+ip access-list extended GUEST-IN
+ permit udp any any eq bootps
+ permit udp any host 10.10.2.162 eq domain
+ deny   ip any 10.10.0.0 0.0.255.255
+ permit ip any any
+!
+! default route to R1, floating backup to R2
+ip route 0.0.0.0 0.0.0.0 10.10.255.1
+ip route 0.0.0.0 0.0.0.0 10.10.255.9 10</code></pre>
+<h3 class="unnumbered" id="a.4-core-2-hsrp-standby-backup-root">A.4 Core 2 (HSRP standby, backup root)</h3>
+<p>Core 2 is configured the same way with these differences: <code>hostname CORE-2</code>; <code>spanning-tree vlan ... root secondary</code>; each SVI uses the next address (for example <code>ip address 10.10.1.195 255.255.255.224</code> on Vlan10) and <code>standby &lt;n&gt; priority 100</code>; its routed links are 10.10.255.6/30 to R1 and 10.10.255.14/30 to R2; and its routes are:</p>
+<pre class="text"><code>ip route 0.0.0.0 0.0.0.0 10.10.255.5
+ip route 0.0.0.0 0.0.0.0 10.10.255.13 10</code></pre>
+<h3 class="unnumbered" id="a.5-floor-switch-cisco-2960-third-floor-shown">A.5 Floor switch (Cisco 2960, third floor shown)</h3>
+<pre class="text"><code>hostname SW-3F
+!
+vlan 40
+ name FLOOR-3RD
+vlan 99
+ name MGMT
+vlan 110
+ name WIFI-STAFF
+vlan 120
+ name WIFI-GUEST
+!
+spanning-tree mode rapid-pvst
+!
+! --- uplinks: one to each core ---
+interface GigabitEthernet0/1
+ description Uplink to CORE-1
+ switchport mode trunk
+ switchport trunk allowed vlan 40,99,110,120
+!
+interface GigabitEthernet0/2
+ description Uplink to CORE-2
+ switchport mode trunk
+ switchport trunk allowed vlan 40,99,110,120
+!
+! --- desks ---
+interface range FastEthernet0/1 - 20
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+! --- access points (trunk: staff + guest SSIDs, AP managed in VLAN 99) ---
+interface range FastEthernet0/21 - 22
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 99,110,120
+!
+interface Vlan99
+ ip address 10.10.1.140 255.255.255.192
+!
+ip default-gateway 10.10.1.129</code></pre>
+<h3 class="unnumbered" id="a.6-dhcp-server-server-vlan-10.10.2.162">A.6 DHCP server (server VLAN, 10.10.2.162)</h3>
+<p>In Packet Tracer, open the server’s <strong>Services → DHCP</strong> tab and add one pool per VLAN. Each pool’s default gateway is the HSRP address of its VLAN and its DNS server is 10.10.2.162:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pool</th>
+<th>Default gateway</th>
+<th>Start address</th>
+<th>Subnet mask</th>
+<th>Maximum users</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FLOOR-GROUND</td>
+<td>10.10.1.193</td>
+<td>10.10.1.200</td>
+<td>255.255.255.224</td>
+<td>22</td>
+</tr>
+<tr>
+<td>FLOOR-3RD</td>
+<td>10.10.2.33</td>
+<td>10.10.2.40</td>
+<td>255.255.255.224</td>
+<td>22</td>
+</tr>
+<tr>
+<td>WIFI-STAFF</td>
+<td>10.10.0.1</td>
+<td>10.10.0.20</td>
+<td>255.255.255.0</td>
+<td>230</td>
+</tr>
+<tr>
+<td>WIFI-GUEST</td>
+<td>10.10.1.1</td>
+<td>10.10.1.20</td>
+<td>255.255.255.128</td>
+<td>100</td>
+</tr>
+</tbody>
+</table></div>
+<p>The remaining floor pools follow the same pattern. Starting each pool a few addresses above the gateway leaves room for the core switches’ own SVI addresses and printers with fixed addresses.</p>
+<h2 id="appendix-b-server-and-host-configuration">Appendix B: Server and host configuration</h2>
+<h3 class="unnumbered" id="b.1-the-documented-proxy-server-as-described-in-the-paper">B.1 The documented proxy server (as described in the paper)</h3>
+<p>The paper configures the Dell T320 on CentOS 6, where each network card is set in a file under <code>/etc/sysconfig/network-scripts/</code> and the service is restarted with <code>service network restart</code> (p. 145). Using the addresses from the paper’s Figure 1, the two cards would be:</p>
+<p>```text</p>
+
+      </div>
+
+      <div class="src-strip">
+        <span class="lbl">Real data from</span>
+        <a class="chip-src thesis" href="http://paper.ijcsns.org/07_book/202404/20240416.pdf" target="_blank" rel="noopener">📄 Goni &amp; Shameem, IJCSNS 2024 (PDF)</a>
+        <a class="chip-src uni" href="https://baec.portal.gov.bd/" target="_blank" rel="noopener">🏛 Bangladesh Atomic Energy Commission</a>
+        <span class="break"></span>
+        <span class="lbl">Get the project</span>
+        <a class="chip-src pdf" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.pdf" target="_blank" rel="noopener">⬇ PDF</a>
+        <a class="chip-src docx" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.docx" target="_blank" rel="noopener">⬇ Word (.docx)</a>
+        <a class="chip-src gh" href="https://github.com/FahadJrdev/computer-network-topology" target="_blank" rel="noopener">GitHub repository</a>
+        <span class="disclaimer">The diagrams, analysis and improved design are this project's own work. This is a desk
+        study of a published 2024 paper; no BAEC system was contacted, and nothing here describes the network today.</span>
+      </div>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

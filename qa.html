@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q&amp;A: defend the project · BAEC HQ computer network project</title>
+<meta name="description" content="Practice questions and answers for presenting the computer network project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("cnt.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("cnt.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="qa">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">Q&amp;A: defend the project</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">11 · The viva</p>
+      <h1>Q&amp;A: defend the project</h1>
+      <p class="lede">Every answer opens with a <strong>bold one-sentence version</strong>. That is what you
+      say. The paragraphs beneath are for when they push. Turn on <strong>Quiz mode</strong> and answer out
+      loud before revealing.</p>
+
+      <section class="plain">
+        <p class="plain-label">In plain words: what is being tested</p>
+        <p>When an examiner asks about your project they are not checking that you remember it. They are
+        checking whether you <strong>understand why the network is shaped the way it is</strong> and what
+        would happen if it were shaped differently.</p>
+        <h3>Three habits worth more than any single answer</h3>
+        <ul>
+          <li><strong>Say the short version, then stop.</strong> Let them ask the next thing.</li>
+          <li><strong>Give numbers.</strong> "Five single points of failure, 73.9 % to 96.2 %" beats "more reliable".</li>
+          <li><strong>Volunteer the limits.</strong> Saying "the per-floor split is assumed, here is what depends on
+          it" makes everything else you say more credible.</li>
+        </ul>
+      </section>
+
+      <div class="qa-toolbar">
+        <input class="search" data-search type="search" placeholder="Filter questions…" aria-label="Filter questions">
+        <button class="btn" type="button" data-quiz>Quiz mode</button>
+        <button class="btn" type="button" data-reveal-all>Reveal all</button>
+        <span class="counter" data-counter></span>
+      </div>
+      <h2 data-qa-sec>Opening questions</h2>
+      <article class="qa" id="q01">
+        <div class="qa-head"><span class="qa-id">Q01</span>
+          <h3 class="qa-q">Tell me about your project.</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">I took the real LAN of the Bangladesh Atomic Energy Commission Head Quarter in Dhaka, as published in 2024 by the engineers who built it, documented every device and connection, analysed its topology and addressing, and designed an improved network whose resilience I measured with a graph program.</p>
+          <p>Then stop and let them steer. If they want more: 92 computers on 7 floors, 18 floor switches, one core switch, a proxy server and a router; a tree topology; five single points of failure; and the headline number, computers online after one failure going from 73.9 % to 96.2 % on average.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">opening</span><span class="tag">summary</span></div>
+      </article>
+      <article class="qa" id="q02">
+        <div class="qa-head"><span class="qa-id">Q02</span>
+          <h3 class="qa-q">Why a real organisation instead of an invented one?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Because the question was how a real office is connected, and a real network comes with real constraints and real numbers that an invented one would let me choose.</p>
+          <p>The paper gave me real equipment (a Cisco 2901, a Cisco 2960, a Dell T320), real addresses, a real reason for the redesign (Internet outages) and real gaps that I had to handle honestly, such as the per-floor counts.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">opening</span><span class="tag">motivation</span></div>
+      </article>
+      <article class="qa" id="q03">
+        <div class="qa-head"><span class="qa-id">Q03</span>
+          <h3 class="qa-q">Where does your data come from, and how reliable is it?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">From a peer-reviewed 2024 IJCSNS paper by Osman Goni and Md. Abu Shameem, BAEC network engineers who designed and deployed this LAN themselves.</p>
+          <p>Every fact carries the paper's page number. Where the paper is silent, I wrote ASSUMED and gave the reason. I also found one inconsistency in it: the text says CentOS 6.5 and the figure says Red Hat Enterprise Linux 6.2 for the same server.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">method</span><span class="tag">honesty</span></div>
+      </article>
+      <article class="qa" id="q04">
+        <div class="qa-head"><span class="qa-id">Q04</span>
+          <h3 class="qa-q">Is it ethical to analyse a real organisation's network?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Yes, in this form: the source is a published paper, I only use what it publishes, and I never contacted, scanned or tested any BAEC system.</p>
+          <p>The public IP addresses appear in the paper's own figure; I repeat them only to explain subnetting. The site says clearly that it describes the network as published, not as it is today.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">ethics</span></div>
+      </article>
+      <h2 data-qa-sec>Topology</h2>
+      <article class="qa" id="q05">
+        <div class="qa-head"><span class="qa-id">Q05</span>
+          <h3 class="qa-q">What is the topology of the BAEC network?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Physically a tree (an extended or hierarchical star): the core switch is the centre of a star of 18 floor switches, each of which is the centre of a star of computers, with one chain of devices above the core leading to the Internet.</p>
+          <p>Logically it is one flat network: one subnet, 192.168.10.0/24, and one broadcast domain for all seven floors.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">topology</span><span class="tag">core</span></div>
+      </article>
+      <article class="qa" id="q06">
+        <div class="qa-head"><span class="qa-id">Q06</span>
+          <h3 class="qa-q">What is the difference between a star and a tree?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">A star has one central device with every node cabled to it; a tree is stars connected in layers, so a central device can itself be a node in a bigger star.</p>
+          <p>In a tree, each node depends on everything between it and the root. That is why a failure high in the tree cuts off a whole subtree.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">topology</span><span class="tag">high-frequency</span></div>
+      </article>
+      <article class="qa" id="q07">
+        <div class="qa-head"><span class="qa-id">Q07</span>
+          <h3 class="qa-q">How many links would a full mesh of the 92 computers need?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">n(n − 1)/2 = 92 × 91 / 2 = 4,186 links, which is why nobody meshes computers; meshes are used only for the few devices in the core.</p>
+          
+        </div>
+        <div class="qa-tags"><span class="tag">topology</span><span class="tag">maths</span></div>
+      </article>
+      <article class="qa" id="q08">
+        <div class="qa-head"><span class="qa-id">Q08</span>
+          <h3 class="qa-q">What is a single point of failure, and where are they here?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">A device whose failure alone stops the service. Here there are five on the main chain: the BTCL link, the media converter, the router, the proxy server and the core switch.</p>
+          <p>In graph terms these are articulation points: removing any one of them splits the graph into two parts, one of which contains the Internet and none of the computers.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">topology</span><span class="tag">core</span></div>
+      </article>
+      <article class="qa" id="q09">
+        <div class="qa-head"><span class="qa-id">Q09</span>
+          <h3 class="qa-q">Why is the proxy server a particular problem?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Because it is in the forwarding path as the LAN's gateway, and a server is more likely to stop than a router or switch: disks fail, updates need reboots, caches fill up.</p>
+          <p>In the improved design it moves into the server VLAN. Browsers use a PAC file that says "use the proxy, and if it does not answer, go direct", so it keeps its caching and access-control job without being critical.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">design</span><span class="tag">core</span></div>
+      </article>
+      <h2 data-qa-sec>Devices and layers</h2>
+      <article class="qa" id="q10">
+        <div class="qa-head"><span class="qa-id">Q10</span>
+          <h3 class="qa-q">What does the media converter do?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">It converts the provider's fibre-optic signal into copper Ethernet that the router's port accepts. It works at Layer 1, the physical layer.</p>
+          
+        </div>
+        <div class="qa-tags"><span class="tag">devices</span></div>
+      </article>
+      <article class="qa" id="q11">
+        <div class="qa-head"><span class="qa-id">Q11</span>
+          <h3 class="qa-q">What is the difference between a switch and a router?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">A switch forwards frames inside one network by MAC address (Layer 2); a router forwards packets between networks by IP address (Layer 3).</p>
+          <p>A Layer 3 switch does both, which is why the improved design uses two of them as the core: they switch within each VLAN and route between VLANs.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">devices</span><span class="tag">high-frequency</span></div>
+      </article>
+      <article class="qa" id="q12">
+        <div class="qa-head"><span class="qa-id">Q12</span>
+          <h3 class="qa-q">How does a packet get from a desk to the Internet in the documented network?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">PC → floor switch → core 2960 → proxy server (gateway 192.168.10.1) → router 2901 → media converter → BTCL.</p>
+          <p>Between two desks in the building no router is involved: both are in 192.168.10.0/24, so ARP finds the MAC address and the switches deliver the frame.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">flow</span><span class="tag">core</span></div>
+      </article>
+      <h2 data-qa-sec>Addressing</h2>
+      <article class="qa" id="q13">
+        <div class="qa-head"><span class="qa-id">Q13</span>
+          <h3 class="qa-q">How many usable addresses does 123.49.39.96/29 have, and which are used?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Eight addresses, six usable (.97 to .102). The router uses .97 and the proxy .100; .96 is the network and .103 the broadcast.</p>
+          <p>Mask 255.255.255.248 means 29 one-bits; 2^(32−29) = 8. Blocks of 8 start at multiples of 8, so .100 belongs to .96–.103.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">addressing</span><span class="tag">high-frequency</span></div>
+      </article>
+      <article class="qa" id="q14">
+        <div class="qa-head"><span class="qa-id">Q14</span>
+          <h3 class="qa-q">Is the /24 big enough for 92 computers?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Yes: 254 usable addresses, so it is 36.2 % used. Its problem is not size but that it is one flat broadcast domain for the whole building.</p>
+          
+        </div>
+        <div class="qa-tags"><span class="tag">addressing</span></div>
+      </article>
+      <article class="qa" id="q15">
+        <div class="qa-head"><span class="qa-id">Q15</span>
+          <h3 class="qa-q">What is VLSM and why use it?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Variable-length subnet masking gives each network a block sized to its need instead of one size for all; you allocate the largest need first so blocks never overlap.</p>
+          <p>Example: a floor needs 20 hosts; 20 + 2 = 22 addresses, so the next power of two is 32, a /27 with 30 usable. Staff Wi-Fi needs 180, so a /24.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">addressing</span><span class="tag">core</span></div>
+      </article>
+      <article class="qa" id="q16">
+        <div class="qa-head"><span class="qa-id">Q16</span>
+          <h3 class="qa-q">Why private 10.10.0.0/16 addresses inside?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Because RFC 1918 private ranges are free, not routable on the Internet, and the routers translate them (NAT) to the public address on the way out.</p>
+          
+        </div>
+        <div class="qa-tags"><span class="tag">addressing</span></div>
+      </article>
+      <h2 data-qa-sec>The improved design</h2>
+      <article class="qa" id="q17">
+        <div class="qa-head"><span class="qa-id">Q17</span>
+          <h3 class="qa-q">Why a collapsed core instead of three layers?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Because it is one building of seven floors: two core switches can also do the distribution job, and a third layer would add cost and failure points without adding paths.</p>
+          
+        </div>
+        <div class="qa-tags"><span class="tag">design</span></div>
+      </article>
+      <article class="qa" id="q18">
+        <div class="qa-head"><span class="qa-id">Q18</span>
+          <h3 class="qa-q">What does HSRP do?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">It lets two core switches share one virtual gateway address per VLAN: Core 1 answers normally, and Core 2 takes over the same address within seconds if Core 1 fails, so PCs never change their gateway setting.</p>
+          
+        </div>
+        <div class="qa-tags"><span class="tag">design</span><span class="tag">high-frequency</span></div>
+      </article>
+      <article class="qa" id="q19">
+        <div class="qa-head"><span class="qa-id">Q19</span>
+          <h3 class="qa-q">Two uplinks per floor switch create a loop. How is that safe?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Rapid spanning tree blocks one uplink in normal operation and unblocks it in about a second if the other fails. Core 1 is the root so the active path is predictable.</p>
+          <p>PortFast and BPDU guard on desk ports stop a user's stray switch or cable from disturbing the tree.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">design</span><span class="tag">layer2</span></div>
+      </article>
+      <article class="qa" id="q20">
+        <div class="qa-head"><span class="qa-id">Q20</span>
+          <h3 class="qa-q">How does the building fail over to the second provider?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Each core has a default route to Router 1 and a floating default route to Router 2 with a higher administrative distance; when the path through Router 1 disappears, the backup route is used.</p>
+          <p>On real equipment I add IP SLA tracking so a failure inside the provider, beyond the router, is also detected.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">design</span><span class="tag">routing</span></div>
+      </article>
+      <article class="qa" id="q21">
+        <div class="qa-head"><span class="qa-id">Q21</span>
+          <h3 class="qa-q">With almost no budget, what would you do first?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Phase 0: label and document every cable and switch, back up the configurations, keep a configured spare floor switch, and set up monitoring. Then phase 1: take the proxy out of the path.</p>
+          
+        </div>
+        <div class="qa-tags"><span class="tag">plan</span></div>
+      </article>
+      <h2 data-qa-sec>Analysis and results</h2>
+      <article class="qa" id="q22">
+        <div class="qa-head"><span class="qa-id">Q22</span>
+          <h3 class="qa-q">Explain your failure analysis.</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Each network is a graph of devices and cables. The program removes one device at a time and counts the computers that can still reach the Internet.</p>
+          <p>Results: on average 73.9 % of computers stay online after one failure in the documented network, 70.6 % if floor switches are chained, and 96.2 % in the improved design. Devices that disconnect everyone: 5, 5 and 0.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">analysis</span><span class="tag">core</span></div>
+      </article>
+      <article class="qa" id="q23">
+        <div class="qa-head"><span class="qa-id">Q23</span>
+          <h3 class="qa-q">Your per-floor numbers are assumed. Does that break the result?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">No. The five building-wide failures are on the chain above the core and do not depend on the floor split at all; the assumption only changes the small numbers for single floor switches.</p>
+          <p>I tested the other common wiring, switches chained on each floor, and the conclusion did not change.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">analysis</span><span class="tag">honesty</span></div>
+      </article>
+      <article class="qa" id="q24">
+        <div class="qa-head"><span class="qa-id">Q24</span>
+          <h3 class="qa-q">What are the limitations?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Devices are modelled as up or down only; link speed, overload and power cuts are not modelled; and the improved design assumes browsers fall back to direct access when the proxy is down.</p>
+          
+        </div>
+        <div class="qa-tags"><span class="tag">analysis</span><span class="tag">honesty</span></div>
+      </article>
+      <article class="qa" id="q25">
+        <div class="qa-head"><span class="qa-id">Q25</span>
+          <h3 class="qa-q">What would you do with more time?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Visit the building with permission to record the real switch models and per-floor counts, add link speeds to the model, and plan Wi-Fi coverage with a site survey.</p>
+          
+        </div>
+        <div class="qa-tags"><span class="tag">future</span></div>
+      </article>
+
+      <div class="src-strip">
+        <span class="lbl">Real data from</span>
+        <a class="chip-src thesis" href="http://paper.ijcsns.org/07_book/202404/20240416.pdf" target="_blank" rel="noopener">📄 Goni &amp; Shameem, IJCSNS 2024 (PDF)</a>
+        <a class="chip-src uni" href="https://baec.portal.gov.bd/" target="_blank" rel="noopener">🏛 Bangladesh Atomic Energy Commission</a>
+        <span class="break"></span>
+        <span class="lbl">Get the project</span>
+        <a class="chip-src pdf" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.pdf" target="_blank" rel="noopener">⬇ PDF</a>
+        <a class="chip-src docx" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.docx" target="_blank" rel="noopener">⬇ Word (.docx)</a>
+        <a class="chip-src gh" href="https://github.com/FahadJrdev/computer-network-topology" target="_blank" rel="noopener">GitHub repository</a>
+        <span class="disclaimer">The diagrams, analysis and improved design are this project's own work. This is a desk
+        study of a published 2024 paper; no BAEC system was contacted, and nothing here describes the network today.</span>
+      </div>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

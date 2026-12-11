@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementation plan · BAEC HQ computer network project</title>
+<meta name="description" content="Implementation plan: BAEC Head Quarter computer network topology project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("cnt.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("cnt.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="plan">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">Implementation plan</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">07 · The improved design</p>
+      <h1>Implementation plan</h1>
+
+      <section class="plain">
+        <p class="plain-label">In plain words</p>
+        <p>A government office buys equipment through yearly budgets and tenders, so the design is delivered
+        in four phases. Each one leaves the network working, and better than before.</p>
+        <p>Phase 0 costs almost nothing: label, document, back up and monitor what already exists. Phase 1
+        removes the most likely failure, the server in the path. Phase 2 removes every remaining single point
+        of failure. Phase 3 adds Wi-Fi and replaces old equipment.</p>
+      </section>
+
+
+      <div class="chapter">
+<p>A government organisation buys equipment through annual budgets and tenders, so the design is split into phases. Each phase leaves the network working and better than before, and the first costs almost nothing.</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Work</th>
+<th>Fixes</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0. Document and secure what exists</td>
+<td>Label every cable and switch; record each floor switch’s model and port count; back up the router and switch configurations; set up SNMP monitoring on a spare PC; keep a configured spare floor switch</td>
+<td>N6, N7</td>
+<td>Very low</td>
+</tr>
+<tr>
+<td>1. Take the proxy off the path</td>
+<td>Add one Layer 3 core switch (Core 1) as the LAN gateway with the floor VLANs; move the Dell T320 to the server VLAN; publish the PAC file; route from Core 1 to the 2901. Upgrade the proxy’s operating system to a supported release</td>
+<td>N2, N3, part of N5</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>2. Remove the remaining single points</td>
+<td>Add the second provider and the second router; add Core 2 with HSRP and the EtherChannel; give every floor switch its second uplink; add UPS units</td>
+<td>N1</td>
+<td>High</td>
+</tr>
+<tr>
+<td>3. Wireless and access refresh</td>
+<td>Replace unmanaged floor switches with managed PoE switches; install 14 access points with the staff and guest VLANs; replace the end-of-support 2901</td>
+<td>N4, N5, N6</td>
+<td>High</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Order matters.</strong> Phase 1 comes before phase 2 because taking the proxy off the path removes the most likely failure (a server) at the lowest cost. Phase 2 is the one that removes every single point of failure, so it is the one to defend in a budget request.</p>
+<p><strong>Cut-over without downtime.</strong> Each phase can be done outside office hours: the new core is installed beside the old one, floors are moved one at a time to their new VLAN, and the old path stays available until every floor has been tested.</p>
+
+      </div>
+
+      <div class="src-strip">
+        <span class="lbl">Real data from</span>
+        <a class="chip-src thesis" href="http://paper.ijcsns.org/07_book/202404/20240416.pdf" target="_blank" rel="noopener">📄 Goni &amp; Shameem, IJCSNS 2024 (PDF)</a>
+        <a class="chip-src uni" href="https://baec.portal.gov.bd/" target="_blank" rel="noopener">🏛 Bangladesh Atomic Energy Commission</a>
+        <span class="break"></span>
+        <span class="lbl">Get the project</span>
+        <a class="chip-src pdf" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.pdf" target="_blank" rel="noopener">⬇ PDF</a>
+        <a class="chip-src docx" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.docx" target="_blank" rel="noopener">⬇ Word (.docx)</a>
+        <a class="chip-src gh" href="https://github.com/FahadJrdev/computer-network-topology" target="_blank" rel="noopener">GitHub repository</a>
+        <span class="disclaimer">The diagrams, analysis and improved design are this project's own work. This is a desk
+        study of a published 2024 paper; no BAEC system was contacted, and nothing here describes the network today.</span>
+      </div>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

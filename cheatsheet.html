@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet · BAEC HQ computer network project</title>
+<meta name="description" content="One-page summary of the computer network topology project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("cnt.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("cnt.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="cheatsheet">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">Cheat sheet</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">12 · The viva</p>
+      <h1>Cheat sheet</h1>
+      <p class="lede">Everything worth remembering, on one page. Print it.</p>
+
+      <h2>The source</h2>
+      <dl class="kv">
+        <dt>Paper</dt><dd>O. Goni &amp; M. A. Shameem, <em>Design, Deployment and Implementation of LAN at BAEC Head Quarter</em>, IJCSNS 24(4), pp. 141–146, April 2024</dd>
+        <dt>Organisation</dt><dd>Bangladesh Atomic Energy Commission, Head Quarter, Agargaon, Dhaka; 7 floors</dd>
+        <dt>Why rebuilt</dt><dd>The old LAN kept interrupting the Internet (p. 143)</dd>
+        <dt>Chain</dt><dd>Internet (BTCL) → media converter → Cisco 2901 → Dell T320 proxy (Squid) → Cisco 2960 core → 18 floor switches → 90+ computers</dd>
+        <dt>Cable</dt><dd>Cat-6 UTP, RJ-45 (p. 144); fibre from the provider</dd>
+      </dl>
+
+      <h2>Addresses from the paper</h2>
+      <div class="tw"><table><thead><tr><th>Where</th><th>Address</th><th>Note</th></tr></thead><tbody>
+        <tr><td>BTCL side</td><td>123.49.52.42</td><td>link mask not shown (/30 ASSUMED)</td></tr>
+        <tr><td>Router Gi0/0</td><td>123.49.52.41</td><td>to the provider</td></tr>
+        <tr><td>Router Gi0/1</td><td>123.49.39.97</td><td>gateway of the /29</td></tr>
+        <tr><td>Proxy WAN</td><td>123.49.39.100 /29</td><td>8 addresses, 6 usable, .96 network, .103 broadcast</td></tr>
+        <tr><td>Proxy LAN</td><td>192.168.10.1 /24</td><td>254 usable; 92 used = 36.2 %</td></tr>
+        <tr><td>DNS</td><td>203.112.194.243</td><td>from Figure 1</td></tr>
+      </tbody></table></div>
+
+      <h2>Seven weaknesses</h2>
+      <div class="tw"><table><thead><tr><th>#</th><th>Weakness</th><th>Fix</th></tr></thead><tbody>
+        <tr><td>N1</td><td>Five single points of failure</td><td>Two providers, two routers, two cores, dual uplinks</td></tr>
+        <tr><td>N2</td><td>Proxy server in the forwarding path</td><td>Server VLAN + PAC file with DIRECT fallback</td></tr>
+        <tr><td>N3</td><td>One flat /24 for seven floors</td><td>One VLAN per floor, VLSM</td></tr>
+        <tr><td>N4</td><td>No Wi-Fi</td><td>2 APs per floor, staff + guest VLANs</td></tr>
+        <tr><td>N5</td><td>CentOS 6 (EOL 2020), 2901 (no fixes since 2020)</td><td>Upgrade OS; replace router in phase 3</td></tr>
+        <tr><td>N6</td><td>Floor switch models unknown, maybe unmanaged</td><td>Document; managed PoE switches</td></tr>
+        <tr><td>N7</td><td>No monitoring</td><td>SNMP monitoring server</td></tr>
+      </tbody></table></div>
+
+      <h2>VLSM plan (10.10.0.0/16)</h2>
+      <div class="tw"><table><thead><tr><th>VLAN</th><th>Name</th><th>Subnet</th><th>Usable</th><th>Gateway</th></tr></thead><tbody><tr><td>10</td><td>FLOOR-GROUND</td><td>10.10.1.192/27</td><td>30</td><td>10.10.1.193</td></tr><tr><td>20</td><td>FLOOR-1ST</td><td>10.10.1.224/27</td><td>30</td><td>10.10.1.225</td></tr><tr><td>30</td><td>FLOOR-2ND</td><td>10.10.2.0/27</td><td>30</td><td>10.10.2.1</td></tr><tr><td>40</td><td>FLOOR-3RD</td><td>10.10.2.32/27</td><td>30</td><td>10.10.2.33</td></tr><tr><td>50</td><td>FLOOR-4TH</td><td>10.10.2.64/27</td><td>30</td><td>10.10.2.65</td></tr><tr><td>60</td><td>FLOOR-5TH</td><td>10.10.2.96/27</td><td>30</td><td>10.10.2.97</td></tr><tr><td>70</td><td>FLOOR-6TH</td><td>10.10.2.128/27</td><td>30</td><td>10.10.2.129</td></tr><tr><td>99</td><td>MGMT</td><td>10.10.1.128/26</td><td>62</td><td>10.10.1.129</td></tr><tr><td>100</td><td>SERVERS</td><td>10.10.2.160/28</td><td>14</td><td>10.10.2.161</td></tr><tr><td>110</td><td>WIFI-STAFF</td><td>10.10.0.0/24</td><td>254</td><td>10.10.0.1</td></tr><tr><td>120</td><td>WIFI-GUEST</td><td>10.10.1.0/25</td><td>126</td><td>10.10.1.1</td></tr>
+      </tbody></table></div>
+
+      <h2>The numbers</h2>
+      <div class="grid grid-3">
+        <div class="card stat"><span class="k">As documented</span><span class="v">73.9 % average · 5 devices cut everyone</span></div>
+        <div class="card stat"><span class="k">Documented, chained floors</span><span class="v">70.6 % average · 5 devices cut everyone</span></div>
+        <div class="card stat"><span class="k">Improved design</span><span class="v">96.2 % average · worst case 6 computers</span></div>
+      </div>
+
+      <h2>Formulas</h2>
+      <ul>
+        <li>Addresses in a /n block: 2<sup>32−n</sup>; usable hosts: 2<sup>32−n</sup> − 2</li>
+        <li>Full mesh links: n(n − 1)/2</li>
+        <li>Pick a VLSM block: smallest power of two ≥ hosts + 2</li>
+      </ul>
+
+      <h2>Four lessons</h2>
+      <ol>
+        <li>Topology decides what a failure does.</li>
+        <li>Physical and logical topology are different pictures.</li>
+        <li>Read sources critically: two operating systems for one server.</li>
+        <li>Design within the budget; phase the work.</li>
+      </ol>
+
+      <div class="src-strip">
+        <span class="lbl">Real data from</span>
+        <a class="chip-src thesis" href="http://paper.ijcsns.org/07_book/202404/20240416.pdf" target="_blank" rel="noopener">📄 Goni &amp; Shameem, IJCSNS 2024 (PDF)</a>
+        <a class="chip-src uni" href="https://baec.portal.gov.bd/" target="_blank" rel="noopener">🏛 Bangladesh Atomic Energy Commission</a>
+        <span class="break"></span>
+        <span class="lbl">Get the project</span>
+        <a class="chip-src pdf" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.pdf" target="_blank" rel="noopener">⬇ PDF</a>
+        <a class="chip-src docx" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.docx" target="_blank" rel="noopener">⬇ Word (.docx)</a>
+        <a class="chip-src gh" href="https://github.com/FahadJrdev/computer-network-topology" target="_blank" rel="noopener">GitHub repository</a>
+        <span class="disclaimer">The diagrams, analysis and improved design are this project's own work. This is a desk
+        study of a published 2024 paper; no BAEC system was contacted, and nothing here describes the network today.</span>
+      </div>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

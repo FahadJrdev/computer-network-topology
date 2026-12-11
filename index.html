@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start here · BAEC HQ computer network project</title>
+<meta name="description" content="A computer network course project: the real topology of the BAEC Head Quarter LAN in Dhaka, analysed and redesigned.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("cnt.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("cnt.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="index">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">Start here</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">00 · Orientation</p>
+      <h1>How a real office building's computers are connected.</h1>
+      <p class="lede">
+        This project takes the computer network of the <strong>Bangladesh Atomic Energy Commission Head
+        Quarter</strong> in Dhaka (seven floors, more than 90 computers) as published by the engineers who
+        built it. It counts every computer, switch and router, shows how they are connected, explains the
+        topology and the IP addressing, finds the weak points, and designs an improved network.
+      </p>
+
+      <div class="sources">
+        <div class="src-card thesis">
+          <span class="k">Where the real data comes from</span>
+          <span class="t">Design, Deployment and Implementation of Local Area Network (LAN) at BAEC Head Quarter</span>
+          <span class="d">By Osman Goni and Md. Abu Shameem, the BAEC network engineers who built it. IJCSNS
+          International Journal of Computer Science and Network Security, vol. 24, no. 4, pp. 141–146, April 2024.
+          DOI 10.22937/IJCSNS.2024.24.4.16.</span>
+          <a class="go" href="http://paper.ijcsns.org/07_book/202404/20240416.pdf" target="_blank" rel="noopener">Read the paper (PDF) →</a>
+        </div>
+        <div class="src-card uni">
+          <span class="k">The organisation</span>
+          <span class="t">Bangladesh Atomic Energy Commission</span>
+          <span class="d">Head Quarter: Paramanu Bhaban, E-12/A, Agargaon, Sher-e-Bangla Nagar, Dhaka-1207. The
+          authors work in the Computer System and Network Division of BAEC's Institute of Computer Science.</span>
+          <a class="go" href="https://baec.portal.gov.bd/" target="_blank" rel="noopener">Visit baec.portal.gov.bd →</a>
+        </div>
+      </div>
+
+<div class="dl">
+  <a class="dl-card pdf" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.pdf" target="_blank" rel="noopener">
+    <span class="ico">PDF</span><span class="k">Download the PDF</span><span class="v">Full report with all figures</span></a>
+  <a class="dl-card docx" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.docx" target="_blank" rel="noopener">
+    <span class="ico">DOCX</span><span class="k">Download the Word file</span><span class="v">Editable report</span></a>
+  <a class="dl-card gh" href="https://github.com/FahadJrdev/computer-network-topology" target="_blank" rel="noopener">
+    <span class="ico">GitHub</span><span class="k">View on GitHub</span><span class="v">Source, diagrams, Python analysis</span></a>
+</div>
+
+      <figure class="fig">
+        <img src="figures/fig-documented.svg" alt="The BAEC Head Quarter LAN as documented: Internet, BTCL, media converter, Cisco 2901 router, Dell T320 proxy, Cisco 2960 core switch, 18 floor switches on seven floors">
+        <figcaption><span class="fig-n">The network as documented</span>From the Internet down to the desks:
+        BTCL fibre, media converter, Cisco 2901 router, Dell T320 proxy server, Cisco 2960 core switch, 18 floor
+        switches, 92 computers on 7 floors. The improved design is on the <a href="redesign.html">redesign page</a>.</figcaption>
+      </figure>
+
+      <section class="plain">
+        <p class="plain-label">In plain words: what this project did</p>
+        <p>Your teacher's question was simple: in a real office, how many computers are there, how many
+        switches and routers, and how is everything connected? This project answers it for a real building,
+        using a paper published in 2024 by the two BAEC engineers who designed and installed the network.</p>
+        <p>Their diagram shows the path from the Internet to every desk. The provider (BTCL) brings fibre into
+        the building. A media converter turns it into normal Ethernet. A Cisco router connects BAEC to the
+        provider. A proxy server sits behind the router, saving bandwidth and controlling who can browse. A
+        Cisco core switch connects to 18 floor switches, and those connect the computers on seven floors.</p>
+        <p>The project redraws that network, names its topology (a <strong>tree</strong>), follows a packet
+        through it, works out its IP subnets, and then asks: what happens when one box breaks? A short Python
+        program answers with numbers. Finally it designs a better network the organisation could build in
+        affordable steps, and proves with the same program that it is better.</p>
+        <p class="aside">Every page opens with a section like this one. Read those first, in order, and you
+        have the whole project in about fifteen minutes. The details are underneath.</p>
+      </section>
+
+      <div class="grid grid-3">
+        <div class="card stat"><span class="k">Organisation</span><span class="v">BAEC Head Quarter, Agargaon, Dhaka</span></div>
+        <div class="card stat"><span class="k">Source</span><span class="v">Goni &amp; Shameem, IJCSNS, 2024</span></div>
+        <div class="card stat"><span class="k">Computers · floors</span><span class="v">90+ (92 modelled) · 7 floors</span></div>
+        <div class="card stat"><span class="k">Network devices</span><span class="v">1 router · 1 proxy · 1 core · 18 floor switches</span></div>
+        <div class="card stat"><span class="k">Topology</span><span class="v">Tree (extended star), one flat /24</span></div>
+        <div class="card stat"><span class="k">Online after one failure (average)</span><span class="v">73.9 % → 96.2 %</span></div>
+      </div>
+
+      <h2>The project in one paragraph</h2>
+      <div class="chapter"><p>This project studies the computer network of a real organisation: the
+Head Quarter of the Bangladesh Atomic Energy Commission (BAEC) at
+Agargaon, Dhaka. Its local area network (LAN) was designed and deployed
+by BAEC’s own network engineers and published in a peer-reviewed paper:
+O. Goni and M. A. Shameem, <em>Design, Deployment and Implementation of
+Local Area Network (LAN) at BAEC Head Quarter</em>, IJCSNS vol. 24 no.
+4, 2024. The paper’s topology diagram shows the whole chain from the
+Internet to the desks: the provider BTCL delivers fibre to a media
+converter, then a Cisco 2901 router, a Dell T320 proxy server with two
+network cards, a Cisco 2960 core switch, eighteen floor switches, and
+the workstations on seven floors, more than 90 computers in all, on one
+192.168.10.0/24 subnet.<</p><p>The project redraws that network, separates what the paper states
+from what had to be assumed, and explains it with the vocabulary of a
+computer networks course: which topology it is (a tree, or extended
+star), how a packet travels from a desk to the Internet, how its IP
+addressing works and how much of it is used. A short Python program
+turns the network into a graph and fails every device in turn. In the
+network as documented, five devices (the provider link, the media
+converter, the router, the proxy server and the core switch) can each
+disconnect all 92 computers, and on average 73.9 % of computers stay
+online after a single failure. The project then proposes an improved
+hierarchical design with two providers, two edge routers, two Layer 3
+core switches, one VLAN per floor with a VLSM addressing plan, Wi-Fi on
+every floor and the proxy moved off the forwarding path. In that design
+no single device disconnects everyone, and 96.2 % of computers stay
+online on average. The design is delivered in four affordable phases,
+with Cisco Packet Tracer configurations for a lab rebuild.<</p></div>
+
+      <h2>How to read this site</h2>
+      <ol>
+        <li><a href="background.html">02</a> and <a href="organisation.html">03</a>: topology basics, and the real network being studied.</li>
+        <li><a href="analysis.html">04</a> and <a href="addressing.html">05</a>: what kind of topology it is, how packets flow, and its IP addressing.</li>
+        <li><a href="redesign.html">06</a> to <a href="lab.html">08</a>: the improved design, the rollout plan and the device configurations.</li>
+        <li><a href="evaluation.html">09</a> and <a href="conclusion.html">10</a>: the measured results and the conclusions.</li>
+        <li><a href="qa.html">11</a> and <a href="cheatsheet.html">12</a>: practice questions for the presentation or viva, and a one-page summary.</li>
+      </ol>
+
+      <h2>Introduction</h2>
+      <div class="chapter"><h3 id="why-a-real-network">Why a real network</h3>
+<p>The question this course asks is simple: in a real office, how many computers, switches and routers are there, and how are they connected to each other? An invented office can answer it with tidy numbers, but it teaches nothing about the decisions real engineers make. This project therefore starts from a network that exists, was built by the organisation’s own engineers, and was published with its topology diagram.</p>
+<h3 id="the-source">The source</h3>
+<p>All real data about the network comes from one published paper.</p>
+<div data-custom-style="Source Box">
+<p><strong>Primary data source.</strong> O. Goni and M. A. Shameem, “Design, Deployment and Implementation of Local Area Network (LAN) at BAEC Head Quarter,” <em>IJCSNS International Journal of Computer Science and Network Security</em>, vol. 24, no. 4, pp. 141–146, April 2024. DOI: <a href="https://doi.org/10.22937/IJCSNS.2024.24.4.16" class="uri" target="_blank" rel="noopener">https://doi.org/10.22937/IJCSNS.2024.24.4.16</a>. Full text: <a href="http://paper.ijcsns.org/07_book/202404/20240416.pdf" class="uri" target="_blank" rel="noopener">http://paper.ijcsns.org/07_book/202404/20240416.pdf</a></p>
+</div>
+<div data-custom-style="University Box">
+<p><strong>Organisation.</strong> Bangladesh Atomic Energy Commission (BAEC), Paramanu Bhaban, E-12/A, Agargaon, Sher-e-Bangla Nagar, Dhaka-1207: <a href="https://baec.portal.gov.bd/" class="uri" target="_blank" rel="noopener">https://baec.portal.gov.bd/</a>. Both authors work in the Computer System and Network Division of BAEC’s Institute of Computer Science: Osman Goni (Engineer) and Md. Abu Shameem (Principal Engineer and divisional head).</p>
+</div>
+<p>Two things make this source unusually good for a course project. First, the authors are the people who built the network, not outside observers. Second, the paper says the network was actually deployed and is running: “Currently, internet service is smoothly running at BAECHQ” (p. 143). Every fact about BAEC in this report carries the paper’s page number. Where the paper is silent, for example on how the eighteen floor switches are spread over the seven floors, this report says <strong>ASSUMED</strong> and explains the choice.</p>
+<h3 id="scope-and-ethics">Scope and ethics</h3>
+<ul>
+<li>This is a <strong>desk study of a published paper</strong>. No BAEC system was contacted, scanned or tested. Everything here is built from the paper and a model of it.</li>
+<li>The paper itself prints the organisation’s public IP addresses in its Figure 1. They are repeated here only as published, to explain addressing. Nothing in this report is a claim about BAEC’s network today.</li>
+<li>The diagrams are redrawn for this project; readers are referred to the paper for the original figure.</li>
+</ul>
+<h3 id="objectives">Objectives</h3>
+<ol type="1">
+<li>Reconstruct the BAEC Head Quarter LAN as documented: every device, how many of each, and how they connect.</li>
+<li>Classify its topology and explain how data travels through it, from one desk to another and from a desk to the Internet.</li>
+<li>Explain and check its IP addressing, and measure how much address space it uses.</li>
+<li>Measure, with a graph model, what one broken device does to the 90+ computers.</li>
+<li>Propose an improved design that fits a government budget, deliver it in phases, and show the gain with the same measurement.</li>
+<li>Provide lab configurations so the design can be rebuilt in Cisco Packet Tracer.</li>
+</ol>
+</div>
+
+      <div class="src-strip">
+        <span class="lbl">Real data from</span>
+        <a class="chip-src thesis" href="http://paper.ijcsns.org/07_book/202404/20240416.pdf" target="_blank" rel="noopener">📄 Goni &amp; Shameem, IJCSNS 2024 (PDF)</a>
+        <a class="chip-src uni" href="https://baec.portal.gov.bd/" target="_blank" rel="noopener">🏛 Bangladesh Atomic Energy Commission</a>
+        <span class="break"></span>
+        <span class="lbl">Get the project</span>
+        <a class="chip-src pdf" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.pdf" target="_blank" rel="noopener">⬇ PDF</a>
+        <a class="chip-src docx" href="downloads/BAEC-HQ-Computer-Network-Topology-Project.docx" target="_blank" rel="noopener">⬇ Word (.docx)</a>
+        <a class="chip-src gh" href="https://github.com/FahadJrdev/computer-network-topology" target="_blank" rel="noopener">GitHub repository</a>
+        <span class="disclaimer">The diagrams, analysis and improved design are this project's own work. This is a desk
+        study of a published 2024 paper; no BAEC system was contacted, and nothing here describes the network today.</span>
+      </div>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
